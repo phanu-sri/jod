@@ -1,6 +1,43 @@
 import { Minus, PenToSquare, Plus, Trash1 } from "@tailgrids/icons";
+import { Expense } from "./types";
+
+const sampleItems: Expense[] = [
+  {
+    id: "a1",
+    type: "food",
+    name: "ก๋วยเตี๋ยว",
+    price: 55,
+    count: 2,
+    date: "2026-12-05",
+    time: "12:00",
+  },
+  {
+    id: "a2",
+    type: "drink",
+    name: "น้ำเปล่า",
+    price: 7,
+    count: 1,
+    date: "2026-12-05",
+    time: "12:10",
+  },
+  {
+    id: "a3",
+    type: "snack",
+    name: "ไส้กรอก",
+    price: 10,
+    count: 5,
+    date: "2026-12-05",
+    time: "12:43",
+  },
+];
 
 export default function Home() {
+  let total = 0
+
+  for(const item of sampleItems) {
+    total += item.price * item.count
+  }
+
   return (
     <div>
       {/* container */}
@@ -10,7 +47,7 @@ export default function Home() {
           {/* header */}
           <header className="text-center text-[24px] font-bold pt-17.25 mb-3">
             <h1>
-              วันนี้ใช้ไป <span>0</span> บาท
+              วันนี้ใช้ไป <span>{total}</span> บาท
             </h1>
           </header>
           {/* form */}
@@ -68,39 +105,17 @@ export default function Home() {
           {/* list */}
           <div className="flex flex-col gap-7">
             <h1 className="font-bold">วันนี้ :</h1>
-            <div className="flex gap-2 items-center">
-              <p>
-                ก๋วยเตี๋ยว <span>x2</span> <span>110 บาท</span>
-              </p>
-              <button type="button" aria-label="แก้ไข">
-                <PenToSquare />
-              </button>
-              <button type="button" aria-label="ลบ">
-                <Trash1 />
-              </button>
-            </div>
-            <div className="flex gap-2 items-center">
-              <p>
-                น้ำเปล่า <span>x1</span> <span>7 บาท</span>
-              </p>
-              <button type="button" aria-label="แก้ไข">
-                <PenToSquare />
-              </button>
-              <button type="button" aria-label="ลบ">
-                <Trash1 />
-              </button>
-            </div>
-            <div className="flex gap-2 items-center">
-              <p>
-                ไส้กรอก <span>x5</span> <span>50 บาท</span>
-              </p>
-              <button type="button" aria-label="แก้ไข">
-                <PenToSquare />
-              </button>
-              <button type="button" aria-label="ลบ">
-                <Trash1 />
-              </button>
-            </div>
+            {sampleItems.map((item) => (
+              <div key={item.id} className="flex gap-2 items-center">
+                <p>{item.name} <span>x{item.count}</span> <span>{item.price * item.count} บาท</span></p>
+                <button type="button" aria-label="แก้ไข">
+                  <PenToSquare />
+                </button>
+                <button type="button" aria-label="ลบ">
+                  <Trash1 />
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       </div>
