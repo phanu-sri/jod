@@ -58,24 +58,32 @@ export default function Home() {
         {/* content */}
         <div>
           {/* header */}
-          <header className="text-center text-[24px] font-bold pt-17.25 mb-3">
-            <h1>
+          <header className="text-center font-bold pt-17.25 mb-3">
+            <h1 className="text-2xl">
               วันนี้ใช้ไป <span>{total}</span> บาท
             </h1>
           </header>
           {/* form */}
           <form className="flex flex-col gap-7 mb-3">
-            <label className="font-bold">รายการ :</label>
+            <h2 className="font-bold text-[20px]">เพิ่มรายการ :</h2>
             <div className="flex gap-1 items-center">
-              <label>ชื่อ : </label>
-              <input className="border rounded-xl px-2 h-7.5" type="text" />
+              <label htmlFor="name">ชื่อ : </label>
+              <input
+                id="name"
+                className="border rounded-xl px-2 h-7.5"
+                type="text"
+              />
             </div>
             <div className="flex gap-1 items-center">
-              <label>ราคา :</label>
-              <input className="border rounded-xl px-2 h-7.5" type="number" />
+              <label htmlFor="price">ราคา :</label>
+              <input
+                id="price"
+                className="border rounded-xl px-2 h-7.5"
+                type="number"
+              />
             </div>
             <div className="flex gap-1 items-center">
-              <label>จำนวน :</label>
+              <label htmlFor="count">จำนวน :</label>
               <button
                 type="button"
                 aria-label="ลดจำนวน"
@@ -86,6 +94,7 @@ export default function Home() {
                 <Minus />
               </button>
               <input
+                id="count"
                 className="border rounded-xl px-2 max-w-10 h-7.5 text-center"
                 type="number"
                 inputMode="numeric"
@@ -106,8 +115,8 @@ export default function Home() {
               </button>
             </div>
             <div className="flex gap-1 items-center">
-              <label>หมวด :</label>
-              <select defaultValue="" required>
+              <label htmlFor="type">หมวด :</label>
+              <select id="type" defaultValue="" required>
                 <option disabled value="">
                   เลือกหมวด
                 </option>
@@ -119,11 +128,11 @@ export default function Home() {
                 <option value="other">อื่นๆ</option>
               </select>
             </div>
-            <div className="flex gap-1 items-center">
-              <label>วันที่ :</label>
-              <input type="date" />
-              <label>เวลา :</label>
-              <input type="time" />
+            <div className="flex flex-col gap-4">
+              <label htmlFor="date">วันที่ :</label>
+              <input id="date" type="date" className="border rounded-xl px-2 h-7.5" />
+              <label htmlFor="time">เวลา :</label>
+              <input id="time" type="time" className="border rounded-xl px-2 h-7.5" />
             </div>
             <button
               className="bg-green-500 text-white font-bold rounded-full py-2"
@@ -134,27 +143,29 @@ export default function Home() {
           </form>
           {/* list */}
           <div className="flex flex-col gap-7">
-            <h1 className="font-bold">วันนี้ :</h1>
+            <h2 className="font-bold text-[20px]">วันนี้ :</h2>
             {items.map((item) => (
-              <div key={item.id} className="flex gap-2 items-center">
+              <div key={item.id} className="flex justify-between items-center">
                 <p>
                   {item.name} <span>x{item.count}</span>{" "}
                   <span>{item.price * item.count} บาท</span>
                 </p>
-                <button type="button" aria-label="แก้ไข">
-                  <PenToSquare />
-                </button>
-                <button
-                  type="button"
-                  aria-label="ลบ"
-                  onClick={() => {
-                    if (confirm(`ลบ ${item.name} ใช่มั้ย?`)) {
-                      setItems(items.filter((x) => x.id !== item.id));
-                    }
-                  }}
-                >
-                  <Trash1 />
-                </button>
+                <div className="flex gap-2">
+                  <button type="button" aria-label="แก้ไข">
+                    <PenToSquare />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="ลบ"
+                    onClick={() => {
+                      if (confirm(`ลบ ${item.name} ใช่มั้ย?`)) {
+                        setItems(items.filter((x) => x.id !== item.id));
+                      }
+                    }}
+                  >
+                    <Trash1 />
+                  </button>
+                </div>
               </div>
             ))}
           </div>
