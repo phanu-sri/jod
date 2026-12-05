@@ -44,6 +44,7 @@ const sampleItems: Expense[] = [
 
 export default function Home() {
   const [items, setItems] = useState(sampleItems);
+  const [count, setCount] = useState(1);
   let total = 0;
 
   for (const item of items) {
@@ -75,15 +76,32 @@ export default function Home() {
             </div>
             <div className="flex gap-1 items-center">
               <label>จำนวน :</label>
-              <button type="button" aria-label="ลดจำนวน">
+              <button
+                type="button"
+                aria-label="ลดจำนวน"
+                onClick={() => setCount(count - 1)}
+                disabled={count <= 1}
+                className="disabled:opacity-30"
+              >
                 <Minus />
               </button>
               <input
                 className="border rounded-xl px-2 max-w-10 h-7.5 text-center"
                 type="number"
-                defaultValue={1}
+                inputMode="numeric"
+                value={count === 0 ? "" : count}
+                onChange={(e) => setCount(Math.floor(Number(e.target.value)))}
+                onBlur={() => {
+                  if (count < 1) {
+                    setCount(1);
+                  }
+                }}
               />
-              <button type="button" aria-label="เพิ่มจำนวน">
+              <button
+                type="button"
+                aria-label="เพิ่มจำนวน"
+                onClick={() => setCount(count + 1)}
+              >
                 <Plus />
               </button>
             </div>
@@ -129,7 +147,11 @@ export default function Home() {
                 <button
                   type="button"
                   aria-label="ลบ"
-                  onClick={() => setItems( items.filter((list) => list.id !== item.id))}
+                  onClick={() => {
+                    if (confirm(`ลบ ${item.name} ใช่มั้ย?`)) {
+                      setItems(items.filter((x) => x.id !== item.id));
+                    }
+                  }}
                 >
                   <Trash1 />
                 </button>
