@@ -129,10 +129,22 @@ export default function Home() {
               </select>
             </div>
             <div className="flex flex-col gap-4">
-              <label htmlFor="date">วันที่ :</label>
-              <input id="date" type="date" className="border rounded-xl px-2 h-7.5" />
-              <label htmlFor="time">เวลา :</label>
-              <input id="time" type="time" className="border rounded-xl px-2 h-7.5" />
+              <div className="flex gap-2 items-center">
+                <label htmlFor="date">วันที่ :</label>
+                <input
+                  id="date"
+                  type="date"
+                  className="border rounded-xl px-2 h-7.5"
+                />
+              </div>
+              <div className="flex gap-2 items-center">
+                <label htmlFor="time">เวลา :</label>
+                <input
+                  id="time"
+                  type="time"
+                  className="border rounded-xl px-2 h-7.5"
+                />
+              </div>
             </div>
             <button
               className="bg-green-500 text-white font-bold rounded-full py-2"
