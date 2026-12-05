@@ -1,5 +1,7 @@
+"use client";
 import { Minus, PenToSquare, Plus, Trash1 } from "@tailgrids/icons";
 import { Expense } from "./types";
+import { useState } from "react";
 
 const sampleItems: Expense[] = [
   {
@@ -29,13 +31,23 @@ const sampleItems: Expense[] = [
     date: "2026-12-05",
     time: "12:43",
   },
+  {
+    id: "a4",
+    type: "snack",
+    name: "ไส้กรอก",
+    price: 10,
+    count: 5,
+    date: "2026-12-05",
+    time: "12:43",
+  },
 ];
 
 export default function Home() {
-  let total = 0
+  const [items, setItems] = useState(sampleItems);
+  let total = 0;
 
-  for(const item of sampleItems) {
-    total += item.price * item.count
+  for (const item of items) {
+    total += item.price * item.count;
   }
 
   return (
@@ -105,13 +117,20 @@ export default function Home() {
           {/* list */}
           <div className="flex flex-col gap-7">
             <h1 className="font-bold">วันนี้ :</h1>
-            {sampleItems.map((item) => (
+            {items.map((item) => (
               <div key={item.id} className="flex gap-2 items-center">
-                <p>{item.name} <span>x{item.count}</span> <span>{item.price * item.count} บาท</span></p>
+                <p>
+                  {item.name} <span>x{item.count}</span>{" "}
+                  <span>{item.price * item.count} บาท</span>
+                </p>
                 <button type="button" aria-label="แก้ไข">
                   <PenToSquare />
                 </button>
-                <button type="button" aria-label="ลบ">
+                <button
+                  type="button"
+                  aria-label="ลบ"
+                  onClick={() => setItems( items.filter((list) => list.id !== item.id))}
+                >
                   <Trash1 />
                 </button>
               </div>
