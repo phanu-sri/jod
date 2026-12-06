@@ -1,49 +1,10 @@
 "use client";
 import { Minus, PenToSquare, Plus, Trash1 } from "@tailgrids/icons";
 import { Expense } from "./types";
-import { useState } from "react";
-
-const sampleItems: Expense[] = [
-  {
-    id: "a1",
-    type: "food",
-    name: "ก๋วยเตี๋ยว",
-    price: 55,
-    count: 2,
-    date: "2026-12-05",
-    time: "12:00",
-  },
-  {
-    id: "a2",
-    type: "drink",
-    name: "น้ำเปล่า",
-    price: 7,
-    count: 1,
-    date: "2026-12-05",
-    time: "12:10",
-  },
-  {
-    id: "a3",
-    type: "snack",
-    name: "ไส้กรอก",
-    price: 10,
-    count: 5,
-    date: "2026-12-05",
-    time: "12:43",
-  },
-  {
-    id: "a4",
-    type: "snack",
-    name: "ไส้กรอก",
-    price: 10,
-    count: 5,
-    date: "2026-12-05",
-    time: "12:43",
-  },
-];
+import { useEffect, useState } from "react";
 
 export default function Home() {
-  const [items, setItems] = useState(sampleItems);
+  const [items, setItems] = useState<Expense[]>([]);
   const [count, setCount] = useState(1);
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
@@ -51,6 +12,11 @@ export default function Home() {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const saved = JSON.parse(localStorage.getItem("expenses") || "[]")
+    setItems(saved)
+  }, [])
 
   let total = 0;
 
@@ -106,9 +72,12 @@ export default function Home() {
                 time,
               };
 
+              const newItems = [...items, newItem];
+
               console.log(newItem);
 
-              setItems([...items, newItem]);
+              setItems(newItems);
+              localStorage.setItem("expenses", JSON.stringify(newItems))
               setName("");
               setCount(1);
               setPrice("");
