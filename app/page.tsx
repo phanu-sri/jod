@@ -2,7 +2,7 @@
 import { Minus, Plus, Trash1 } from "@tailgrids/icons";
 import { Expense } from "./types";
 import { useEffect, useState } from "react";
-import { todayString, nowTime } from "./date";
+import { todayString, nowTime, thaiDateLabel } from "./date";
 
 const CATEGORIES: Record<
   string,
@@ -25,6 +25,7 @@ export default function Home() {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [today, setToday] = useState("");
+  const [todayLabel, setTodayLabel] = useState("")
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -35,6 +36,7 @@ export default function Home() {
     setToday(t);
     setDate(t);
     setTime(nowTime());
+    setTodayLabel(thaiDateLabel())
   }, []);
 
   const todayItems = items.filter((item) => item.date === today);
@@ -60,7 +62,7 @@ export default function Home() {
             <div>
               <h1 className="text-[34px] font-bold">วันนี้</h1>
               <p className="text-[15px] text-ink/65">
-                วัน <span>เสาร์ที่ 5 ธันวาคม</span>
+                {todayLabel}
               </p>
             </div>
             <button
