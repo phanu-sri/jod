@@ -14,9 +14,9 @@ export default function Home() {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("expenses") || "[]")
-    setItems(saved)
-  }, [])
+    const saved = JSON.parse(localStorage.getItem("expenses") || "[]");
+    setItems(saved);
+  }, []);
 
   let total = 0;
 
@@ -77,7 +77,7 @@ export default function Home() {
               console.log(newItem);
 
               setItems(newItems);
-              localStorage.setItem("expenses", JSON.stringify(newItems))
+              localStorage.setItem("expenses", JSON.stringify(newItems));
               setName("");
               setCount(1);
               setPrice("");
@@ -230,7 +230,9 @@ export default function Home() {
                     aria-label="ลบ"
                     onClick={() => {
                       if (confirm(`ลบ ${item.name} ใช่มั้ย?`)) {
-                        setItems(items.filter((x) => x.id !== item.id));
+                        const del = items.filter((x) => x.id !== item.id)
+                        setItems(del)
+                        localStorage.setItem("expenses", JSON.stringify(del));
                       }
                     }}
                   >
