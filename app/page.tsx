@@ -74,7 +74,18 @@ export default function Home() {
             className="flex flex-col gap-7 mb-3"
             onSubmit={(e) => {
               e.preventDefault();
-              console.log({ name, price, count, type, date, time });
+
+              const newItem: Expense = {
+                id: crypto.randomUUID(),
+                type,
+                name,
+                price: Number(price),
+                count,
+                date,
+                time,
+              };
+
+              console.log(newItem);
             }}
           >
             <h2 className="font-bold text-[20px]">เพิ่มรายการ :</h2>
