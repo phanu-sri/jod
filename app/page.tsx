@@ -1,15 +1,18 @@
 "use client";
-import { Minus, PenToSquare, Plus, Trash1 } from "@tailgrids/icons";
+import { Minus, Plus, Trash1 } from "@tailgrids/icons";
 import { Expense } from "./types";
 import { useEffect, useState } from "react";
 
-const CATEGORIES: Record<string, { label: string; color: string; soft: string;}> = {
+const CATEGORIES: Record<
+  string,
+  { label: string; color: string; soft: string }
+> = {
   food: { label: "อาหาร", color: "bg-food", soft: "bg-food/20" },
-  drink: { label: "เครื่องดื่ม", color: "bg-drink", soft: "bg-drink/20"  },
-  travel: { label: "เดินทาง", color: "bg-travel", soft: "bg-travel/20"  },
-  item: { label: "ของใช้", color: "bg-item", soft: "bg-item/20"  },
-  snack: { label: "ขนม", color: "bg-snack", soft: "bg-snack/20"  },
-  other: { label: "อื่นๆ", color: "bg-other", soft: "bg-other/20"  },
+  drink: { label: "เครื่องดื่ม", color: "bg-drink", soft: "bg-drink/20" },
+  travel: { label: "เดินทาง", color: "bg-travel", soft: "bg-travel/20" },
+  item: { label: "ของใช้", color: "bg-item", soft: "bg-item/20" },
+  snack: { label: "ขนม", color: "bg-snack", soft: "bg-snack/20" },
+  other: { label: "อื่นๆ", color: "bg-other", soft: "bg-other/20" },
 };
 
 export default function Home() {
@@ -89,7 +92,7 @@ export default function Home() {
             </div>
           </div>
           {/* list */}
-          <div className="flex flex-col gap-7 mt-7">
+          <div className="mt-7">
             <div className="flex items-baseline justify-between">
               <h2 className="font-semibold text-[20px]">รายการวันนี้</h2>
               <p className="text-[15px] text-ink/65 flex items-baseline gap-1.5">
@@ -97,17 +100,31 @@ export default function Home() {
                 <span>รายการ</span>
               </p>
             </div>
-
-            {items.map((item) => (
-              <div key={item.id} className="flex justify-between items-center">
-                <p>
-                  {item.name} <span>x{item.count}</span>{" "}
-                  <span>{item.price * item.count} บาท</span>
-                </p>
-                <div className="flex gap-2">
-                  <button type="button" aria-label="แก้ไข">
-                    <PenToSquare />
-                  </button>
+            <div className="mt-2.5 bg-white rounded-[26px] border border-ink/5 overflow-hidden divide-y divide-line">
+              {items.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-center gap-3 px-3.5 py-3"
+                >
+                  <div className="flex items-center flex-1 gap-3">
+                    <div
+                      className={`w-10 h-10 rounded-full flex items-center justify-center ${CATEGORIES[item.type].soft}`}
+                    >
+                      <div
+                        className={`w-3 h-3 rounded-full ${CATEGORIES[item.type].color}`}
+                      ></div>
+                    </div>
+                    <div>
+                      <p className="text-[17px] font-medium">
+                        {item.name} <span className="text-[15px] font-rounded text-ink/60">x{item.count}</span>
+                      </p>
+                      <p className="text-[14px] text-ink/65">{CATEGORIES[item.type].label}</p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[17px] font-rounded font-semibold">฿{item.price * item.count}</p>
+                    <p className="text-[13px] font-rounded text-ink/60">{item.time}</p>
+                  </div>
                   <button
                     type="button"
                     aria-label="ลบ"
@@ -122,8 +139,8 @@ export default function Home() {
                     <Trash1 />
                   </button>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
           {/* form */}
