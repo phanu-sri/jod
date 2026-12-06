@@ -2,6 +2,7 @@
 import { Minus, Plus, Trash1 } from "@tailgrids/icons";
 import { Expense } from "./types";
 import { useEffect, useState } from "react";
+import { todayString, nowTime } from "./date";
 
 const CATEGORIES: Record<
   string,
@@ -15,7 +16,7 @@ const CATEGORIES: Record<
   other: { label: "อื่นๆ", color: "bg-other", soft: "bg-other/20" },
 };
 
-export default function Home() {
+export default function Home() {  
   const [items, setItems] = useState<Expense[]>([]);
   const [count, setCount] = useState(1);
   const [name, setName] = useState("");
