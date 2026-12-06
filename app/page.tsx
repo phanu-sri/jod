@@ -75,6 +75,22 @@ export default function Home() {
             onSubmit={(e) => {
               e.preventDefault();
 
+              const errors: Record<string, string> = {};
+
+              // 1. ตรวจ
+              if (name.trim() === "") errors.name = "กรุณาใส่ชื่อรายการ";
+              if (Number(price) <= 0) errors.price = "ราคาต้องมากกว่า 0";
+              if (count < 1) errors.count = "กรุณาใส่จำนวนสิ่งที่ซื้อ";
+              if (type === "") errors.type = "กรุณาใส่หมวดหมู่ของสิ่งที่ซื้อ";
+              if (date === "") errors.date = "กรุณาใส่วันที่";
+              if (time === "") errors.time = "กรุณาใส่เวลา";
+
+              // ถ้ามี error ให้หยุด
+              if (Object.keys(errors).length > 0) {
+                console.log(errors);
+                return;
+              }
+
               const newItem: Expense = {
                 id: crypto.randomUUID(),
                 type,
@@ -87,11 +103,11 @@ export default function Home() {
 
               console.log(newItem);
 
-              setItems([...items, newItem])
-              setName("")
-              setCount(1)
-              setPrice("")
-              setType("")
+              setItems([...items, newItem]);
+              setName("");
+              setCount(1);
+              setPrice("");
+              setType("");
             }}
           >
             <h2 className="font-bold text-[20px]">เพิ่มรายการ :</h2>
@@ -151,7 +167,6 @@ export default function Home() {
               <label htmlFor="type">หมวด :</label>
               <select
                 id="type"
-                required
                 value={type}
                 onChange={(e) => setType(e.target.value)}
               >
