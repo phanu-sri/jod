@@ -3,13 +3,13 @@ import { Minus, PenToSquare, Plus, Trash1 } from "@tailgrids/icons";
 import { Expense } from "./types";
 import { useEffect, useState } from "react";
 
-const CATEGORIES: Record<string, { label: string; color: string }> = {
-  food: { label: "อาหาร", color: "bg-food" },
-  drink: { label: "เครื่องดื่ม", color: "bg-drink" },
-  travel: { label: "เดินทาง", color: "bg-travel" },
-  item: { label: "ของใช้", color: "bg-item" },
-  snack: { label: "ขนม", color: "bg-snack" },
-  other: { label: "อื่นๆ", color: "bg-other" },
+const CATEGORIES: Record<string, { label: string; color: string; soft: string;}> = {
+  food: { label: "อาหาร", color: "bg-food", soft: "bg-food/20" },
+  drink: { label: "เครื่องดื่ม", color: "bg-drink", soft: "bg-drink/20"  },
+  travel: { label: "เดินทาง", color: "bg-travel", soft: "bg-travel/20"  },
+  item: { label: "ของใช้", color: "bg-item", soft: "bg-item/20"  },
+  snack: { label: "ขนม", color: "bg-snack", soft: "bg-snack/20"  },
+  other: { label: "อื่นๆ", color: "bg-other", soft: "bg-other/20"  },
 };
 
 export default function Home() {
@@ -78,14 +78,54 @@ export default function Home() {
             </div>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px]">
               {Object.entries(byType).map(([cat, sum]) => (
-                <div key={cat} className="flex items-center gap-1.5">
-                  <div className={`w-2 h-2 rounded-full ${CATEGORIES[cat].color}`}></div>
+                <div key={cat} className="flex items-baseline gap-1.5">
+                  <div
+                    className={`w-2 h-2 rounded-full ${CATEGORIES[cat].color}`}
+                  ></div>
                   <span className="text-ink/65">{CATEGORIES[cat].label}</span>
                   <span className="font-rounded font-semibold">{sum}</span>
                 </div>
               ))}
             </div>
           </div>
+          {/* list */}
+          <div className="flex flex-col gap-7 mt-7">
+            <div className="flex items-baseline justify-between">
+              <h2 className="font-semibold text-[20px]">รายการวันนี้</h2>
+              <p className="text-[15px] text-ink/65 flex items-baseline gap-1.5">
+                <span>{items.length}</span>
+                <span>รายการ</span>
+              </p>
+            </div>
+
+            {items.map((item) => (
+              <div key={item.id} className="flex justify-between items-center">
+                <p>
+                  {item.name} <span>x{item.count}</span>{" "}
+                  <span>{item.price * item.count} บาท</span>
+                </p>
+                <div className="flex gap-2">
+                  <button type="button" aria-label="แก้ไข">
+                    <PenToSquare />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="ลบ"
+                    onClick={() => {
+                      if (confirm(`ลบ ${item.name} ใช่มั้ย?`)) {
+                        const del = items.filter((x) => x.id !== item.id);
+                        setItems(del);
+                        localStorage.setItem("expenses", JSON.stringify(del));
+                      }
+                    }}
+                  >
+                    <Trash1 />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
           {/* form */}
           <form
             className="flex flex-col gap-7 mb-3"
@@ -262,36 +302,6 @@ export default function Home() {
               บันทึก
             </button>
           </form>
-          {/* list */}
-          <div className="flex flex-col gap-7">
-            <h2 className="font-bold text-[20px]">วันนี้ :</h2>
-            {items.map((item) => (
-              <div key={item.id} className="flex justify-between items-center">
-                <p>
-                  {item.name} <span>x{item.count}</span>{" "}
-                  <span>{item.price * item.count} บาท</span>
-                </p>
-                <div className="flex gap-2">
-                  <button type="button" aria-label="แก้ไข">
-                    <PenToSquare />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="ลบ"
-                    onClick={() => {
-                      if (confirm(`ลบ ${item.name} ใช่มั้ย?`)) {
-                        const del = items.filter((x) => x.id !== item.id);
-                        setItems(del);
-                        localStorage.setItem("expenses", JSON.stringify(del));
-                      }
-                    }}
-                  >
-                    <Trash1 />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </div>
