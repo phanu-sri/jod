@@ -1,7 +1,20 @@
 "use client";
-import { Minus, PenToSquare, Plus, Trash1 } from "@tailgrids/icons";
+import { Minus, Plus, Trash1 } from "@tailgrids/icons";
 import { Expense } from "./types";
 import { useEffect, useState } from "react";
+import { todayString, nowTime, thaiDateLabel } from "./date";
+
+const CATEGORIES: Record<
+  string,
+  { label: string; color: string; soft: string }
+> = {
+  food: { label: "อาหาร", color: "bg-food", soft: "bg-food/20" },
+  drink: { label: "เครื่องดื่ม", color: "bg-drink", soft: "bg-drink/20" },
+  travel: { label: "เดินทาง", color: "bg-travel", soft: "bg-travel/20" },
+  item: { label: "ของใช้", color: "bg-item", soft: "bg-item/20" },
+  snack: { label: "ขนม", color: "bg-snack", soft: "bg-snack/20" },
+  other: { label: "อื่นๆ", color: "bg-other", soft: "bg-other/20" },
+};
 
 export default function Home() {
   const [items, setItems] = useState<Expense[]>([]);
@@ -11,31 +24,145 @@ export default function Home() {
   const [type, setType] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
+  const [today, setToday] = useState("");
+  const [todayLabel, setTodayLabel] = useState("")
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("expenses") || "[]");
     setItems(saved);
+
+    const t = todayString()
+    setToday(t);
+    setDate(t);
+    setTime(nowTime());
+    setTodayLabel(thaiDateLabel())
   }, []);
+
+  const todayItems = items.filter((item) => item.date === today);
 
   let total = 0;
 
-  for (const item of items) {
-    total += item.price * item.count;
+  const byType: Record<string, number> = {};
+
+  for (const item of todayItems) {
+    const sum = item.price * item.count;
+    total += sum;
+    byType[item.type] = (byType[item.type] || 0) + sum;
   }
 
   return (
     <div>
       {/* container */}
-      <div className="px-4 pt-14.75 pb-2.5">
+      <div className="px-4 pt-6 pb-2.5">
         {/* content */}
         <div>
           {/* header */}
-          <header className="text-center font-bold pt-17.25 mb-3">
-            <h1 className="text-2xl">
-              วันนี้ใช้ไป <span>{total}</span> บาท
-            </h1>
+          <header className="flex items-center justify-between">
+            <div>
+              <h1 className="text-[34px] font-bold">วันนี้</h1>
+              <p className="text-[15px] text-ink/65">
+                {todayLabel}
+              </p>
+            </div>
+            <button
+              aria-label="เพิ่มรายการ"
+              type="button"
+              className="w-12 h-12 bg-mango rounded-full flex items-center justify-center"
+            >
+              <Plus size={22} />
+            </button>
           </header>
+          <div className="bg-white rounded-[28px] p-5.5 mt-4 shadow-[0_2px_6px_rgba(43,31,23,0.06),0_12px_32px_-4px_rgba(43,31,23,0.10)]">
+            <p className="text-[15px] font-medium text-ink/65">ใช้ไปวันนี้</p>
+            <p className="flex items-baseline gap-1.5">
+              <span className="font-rounded text-[64px] font-bold leading-none">
+                {total}
+              </span>
+              <span className="text-[20px] font-medium text-ink/80">บาท</span>
+            </p>
+            <div className="mt-3 flex h-3.5 gap-0.75 overflow-hidden rounded-full">
+              {Object.entries(byType).map(([cat, sum]) => (
+                <div
+                  key={cat}
+                  className={CATEGORIES[cat].color}
+                  style={{ width: `${(sum / total) * 100}%` }}
+                ></div>
+              ))}
+            </div>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px]">
+              {Object.entries(byType).map(([cat, sum]) => (
+                <div key={cat} className="flex items-baseline gap-1.5">
+                  <div
+                    className={`w-2 h-2 rounded-full ${CATEGORIES[cat].color}`}
+                  ></div>
+                  <span className="text-ink/65">{CATEGORIES[cat].label}</span>
+                  <span className="font-rounded font-semibold">{sum}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          {/* list */}
+          <div className="mt-7">
+            <div className="flex items-baseline justify-between">
+              <h2 className="font-semibold text-[20px]">รายการวันนี้</h2>
+              <p className="text-[15px] text-ink/65 flex items-baseline gap-1.5">
+                <span>{todayItems.length}</span>
+                <span>รายการ</span>
+              </p>
+            </div>
+            <div className="mt-2.5 bg-white rounded-[26px] border border-ink/5 overflow-hidden divide-y divide-line">
+              {todayItems.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-center gap-3 px-3.5 py-3"
+                >
+                  <div className="flex items-center flex-1 gap-3">
+                    <div
+                      className={`w-10 h-10 rounded-full flex items-center justify-center ${CATEGORIES[item.type].soft}`}
+                    >
+                      <div
+                        className={`w-3 h-3 rounded-full ${CATEGORIES[item.type].color}`}
+                      ></div>
+                    </div>
+                    <div>
+                      <p className="text-[17px] font-medium">
+                        {item.name}{" "}
+                        <span className="text-[15px] font-rounded text-ink/60">
+                          x{item.count}
+                        </span>
+                      </p>
+                      <p className="text-[14px] text-ink/65">
+                        {CATEGORIES[item.type].label}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[17px] font-rounded font-semibold">
+                      ฿{item.price * item.count}
+                    </p>
+                    <p className="text-[13px] font-rounded text-ink/60">
+                      {item.time}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="ลบ"
+                    onClick={() => {
+                      if (confirm(`ลบ ${item.name} ใช่มั้ย?`)) {
+                        const del = items.filter((x) => x.id !== item.id);
+                        setItems(del);
+                        localStorage.setItem("expenses", JSON.stringify(del));
+                      }
+                    }}
+                  >
+                    <Trash1 />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* form */}
           <form
             className="flex flex-col gap-7 mb-3"
@@ -212,36 +339,6 @@ export default function Home() {
               บันทึก
             </button>
           </form>
-          {/* list */}
-          <div className="flex flex-col gap-7">
-            <h2 className="font-bold text-[20px]">วันนี้ :</h2>
-            {items.map((item) => (
-              <div key={item.id} className="flex justify-between items-center">
-                <p>
-                  {item.name} <span>x{item.count}</span>{" "}
-                  <span>{item.price * item.count} บาท</span>
-                </p>
-                <div className="flex gap-2">
-                  <button type="button" aria-label="แก้ไข">
-                    <PenToSquare />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="ลบ"
-                    onClick={() => {
-                      if (confirm(`ลบ ${item.name} ใช่มั้ย?`)) {
-                        const del = items.filter((x) => x.id !== item.id)
-                        setItems(del)
-                        localStorage.setItem("expenses", JSON.stringify(del));
-                      }
-                    }}
-                  >
-                    <Trash1 />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </div>
