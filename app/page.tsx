@@ -16,7 +16,7 @@ const CATEGORIES: Record<
   other: { label: "อื่นๆ", color: "bg-other", soft: "bg-other/20" },
 };
 
-export default function Home() {  
+export default function Home() {
   const [items, setItems] = useState<Expense[]>([]);
   const [count, setCount] = useState(1);
   const [name, setName] = useState("");
@@ -24,18 +24,26 @@ export default function Home() {
   const [type, setType] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
+  const [today, setToday] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("expenses") || "[]");
     setItems(saved);
+
+    const t = todayString()
+    setToday(t);
+    setDate(t);
+    setTime(nowTime());
   }, []);
+
+  const todayItems = items.filter((item) => item.date === today);
 
   let total = 0;
 
   const byType: Record<string, number> = {};
 
-  for (const item of items) {
+  for (const item of todayItems) {
     const sum = item.price * item.count;
     total += sum;
     byType[item.type] = (byType[item.type] || 0) + sum;
@@ -97,12 +105,12 @@ export default function Home() {
             <div className="flex items-baseline justify-between">
               <h2 className="font-semibold text-[20px]">รายการวันนี้</h2>
               <p className="text-[15px] text-ink/65 flex items-baseline gap-1.5">
-                <span>{items.length}</span>
+                <span>{todayItems.length}</span>
                 <span>รายการ</span>
               </p>
             </div>
             <div className="mt-2.5 bg-white rounded-[26px] border border-ink/5 overflow-hidden divide-y divide-line">
-              {items.map((item) => (
+              {todayItems.map((item) => (
                 <div
                   key={item.id}
                   className="flex items-center gap-3 px-3.5 py-3"
@@ -117,14 +125,23 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="text-[17px] font-medium">
-                        {item.name} <span className="text-[15px] font-rounded text-ink/60">x{item.count}</span>
+                        {item.name}{" "}
+                        <span className="text-[15px] font-rounded text-ink/60">
+                          x{item.count}
+                        </span>
                       </p>
-                      <p className="text-[14px] text-ink/65">{CATEGORIES[item.type].label}</p>
+                      <p className="text-[14px] text-ink/65">
+                        {CATEGORIES[item.type].label}
+                      </p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-[17px] font-rounded font-semibold">฿{item.price * item.count}</p>
-                    <p className="text-[13px] font-rounded text-ink/60">{item.time}</p>
+                    <p className="text-[17px] font-rounded font-semibold">
+                      ฿{item.price * item.count}
+                    </p>
+                    <p className="text-[13px] font-rounded text-ink/60">
+                      {item.time}
+                    </p>
                   </div>
                   <button
                     type="button"
