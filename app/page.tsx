@@ -86,6 +86,12 @@ export default function Home() {
               };
 
               console.log(newItem);
+
+              setItems([...items, newItem])
+              setName("")
+              setCount(1)
+              setPrice("")
+              setType("")
             }}
           >
             <h2 className="font-bold text-[20px]">เพิ่มรายการ :</h2>
