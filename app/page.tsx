@@ -3,6 +3,15 @@ import { Minus, PenToSquare, Plus, Trash1 } from "@tailgrids/icons";
 import { Expense } from "./types";
 import { useEffect, useState } from "react";
 
+const CATEGORIES: Record<string, { label: string; color: string }> = {
+  food: { label: "อาหาร", color: "bg-food" },
+  drink: { label: "เครื่องดื่ม", color: "bg-drink" },
+  travel: { label: "เดินทาง", color: "bg-travel" },
+  item: { label: "ของใช้", color: "bg-item" },
+  snack: { label: "ขนม", color: "bg-snack" },
+  other: { label: "อื่นๆ", color: "bg-other" },
+};
+
 export default function Home() {
   const [items, setItems] = useState<Expense[]>([]);
   const [count, setCount] = useState(1);
@@ -20,22 +29,63 @@ export default function Home() {
 
   let total = 0;
 
+  const byType: Record<string, number> = {};
+
   for (const item of items) {
-    total += item.price * item.count;
+    const sum = item.price * item.count;
+    total += sum;
+    byType[item.type] = (byType[item.type] || 0) + sum;
   }
 
   return (
     <div>
       {/* container */}
-      <div className="px-4 pt-14.75 pb-2.5">
+      <div className="px-4 pt-6 pb-2.5">
         {/* content */}
         <div>
           {/* header */}
-          <header className="text-center font-bold pt-17.25 mb-3">
-            <h1 className="text-2xl">
-              วันนี้ใช้ไป <span>{total}</span> บาท
-            </h1>
+          <header className="flex items-center justify-between">
+            <div>
+              <h1 className="text-[34px] font-bold">วันนี้</h1>
+              <p className="text-[15px] text-ink/65">
+                วัน <span>เสาร์ที่ 5 ธันวาคม</span>
+              </p>
+            </div>
+            <button
+              aria-label="เพิ่มรายการ"
+              type="button"
+              className="w-12 h-12 bg-mango rounded-full flex items-center justify-center"
+            >
+              <Plus size={22} />
+            </button>
           </header>
+          <div className="bg-white rounded-[28px] p-5.5 mt-4 shadow-[0_2px_6px_rgba(43,31,23,0.06),0_12px_32px_-4px_rgba(43,31,23,0.10)]">
+            <p className="text-[15px] font-medium text-ink/65">ใช้ไปวันนี้</p>
+            <p className="flex items-baseline gap-1.5">
+              <span className="font-rounded text-[64px] font-bold leading-none">
+                {total}
+              </span>
+              <span className="text-[20px] font-medium text-ink/80">บาท</span>
+            </p>
+            <div className="mt-3 flex h-3.5 gap-0.75 overflow-hidden rounded-full">
+              {Object.entries(byType).map(([cat, sum]) => (
+                <div
+                  key={cat}
+                  className={CATEGORIES[cat].color}
+                  style={{ width: `${(sum / total) * 100}%` }}
+                ></div>
+              ))}
+            </div>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px]">
+              {Object.entries(byType).map(([cat, sum]) => (
+                <div key={cat} className="flex items-center gap-1.5">
+                  <div className={`w-2 h-2 rounded-full ${CATEGORIES[cat].color}`}></div>
+                  <span className="text-ink/65">{CATEGORIES[cat].label}</span>
+                  <span className="font-rounded font-semibold">{sum}</span>
+                </div>
+              ))}
+            </div>
+          </div>
           {/* form */}
           <form
             className="flex flex-col gap-7 mb-3"
@@ -230,8 +280,8 @@ export default function Home() {
                     aria-label="ลบ"
                     onClick={() => {
                       if (confirm(`ลบ ${item.name} ใช่มั้ย?`)) {
-                        const del = items.filter((x) => x.id !== item.id)
-                        setItems(del)
+                        const del = items.filter((x) => x.id !== item.id);
+                        setItems(del);
                         localStorage.setItem("expenses", JSON.stringify(del));
                       }
                     }}
