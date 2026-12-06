@@ -45,6 +45,12 @@ const sampleItems: Expense[] = [
 export default function Home() {
   const [items, setItems] = useState(sampleItems);
   const [count, setCount] = useState(1);
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
+  const [type, setType] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+
   let total = 0;
 
   for (const item of items) {
@@ -64,11 +70,19 @@ export default function Home() {
             </h1>
           </header>
           {/* form */}
-          <form className="flex flex-col gap-7 mb-3">
+          <form
+            className="flex flex-col gap-7 mb-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              console.log({ name, price, count, type, date, time });
+            }}
+          >
             <h2 className="font-bold text-[20px]">เพิ่มรายการ :</h2>
             <div className="flex gap-1 items-center">
               <label htmlFor="name">ชื่อ : </label>
               <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
                 id="name"
                 className="border rounded-xl px-2 h-7.5"
                 type="text"
@@ -77,6 +91,8 @@ export default function Home() {
             <div className="flex gap-1 items-center">
               <label htmlFor="price">ราคา :</label>
               <input
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
                 id="price"
                 className="border rounded-xl px-2 h-7.5"
                 type="number"
@@ -116,7 +132,12 @@ export default function Home() {
             </div>
             <div className="flex gap-1 items-center">
               <label htmlFor="type">หมวด :</label>
-              <select id="type" defaultValue="" required>
+              <select
+                id="type"
+                required
+                value={type}
+                onChange={(e) => setType(e.target.value)}
+              >
                 <option disabled value="">
                   เลือกหมวด
                 </option>
@@ -132,6 +153,8 @@ export default function Home() {
               <div className="flex gap-2 items-center">
                 <label htmlFor="date">วันที่ :</label>
                 <input
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
                   id="date"
                   type="date"
                   className="border rounded-xl px-2 h-7.5"
@@ -140,6 +163,8 @@ export default function Home() {
               <div className="flex gap-2 items-center">
                 <label htmlFor="time">เวลา :</label>
                 <input
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
                   id="time"
                   type="time"
                   className="border rounded-xl px-2 h-7.5"
