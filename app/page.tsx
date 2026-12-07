@@ -64,8 +64,21 @@ export default function Home() {
     setItems(saved);
 
     const t = todayString();
-    setToday(t);
+    setToday("2026-12-06");
     setTodayLabel(thaiDateLabel());
+  }, []);
+
+  useEffect(() => {
+    function onVisible() {
+      if (document.visibilityState === "visible") {
+        todayString();
+        setToday(todayString);
+        setTodayLabel(thaiDateLabel());
+      }
+    }
+
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
 
   const todayItems = items.filter((item) => item.date === today);
@@ -81,7 +94,10 @@ export default function Home() {
   }
 
   function openSheet() {
-    setDate(todayString());
+    const t = todayString();
+    setToday(t);
+    setTodayLabel(thaiDateLabel());
+    setDate(t);
     setTime(nowTime());
     setSheetOpen(true);
   }
