@@ -413,34 +413,35 @@ export default function Home() {
                     )}
                   </div>
                   <div className="flex flex-col gap-3">
-                    <div className="flex flex-col gap-4">
-                      <div className="flex gap-2 items-center">
-                        <label htmlFor="date">วันที่ :</label>
+                    <div className="bg-white rounded-3xl border border-ink/5 px-4.5 h-13 flex items-center justify-between gap-3">
+                      <span className="text-[15px] font-medium text-ink/65 shrink-0 whitespace-nowrap">
+                        เมื่อไหร่
+                      </span>
+                      <div className="flex gap-2">
                         <input
+                          aria-label="วันที่"
                           value={date}
                           onChange={(e) => setDate(e.target.value)}
                           id="date"
                           type="date"
-                          className="border rounded-xl px-2 h-7.5"
+                          className="h-9 px-2.5 rounded-full bg-ink/7 text-[15px] font-medium outline-none focus:ring-2 focus:ring-ink/30"
                         />
-                      </div>
-                      {errors.date && (
-                        <p className="text-sm text-red-600">{errors.date}</p>
-                      )}
-                      <div className="flex gap-2 items-center">
-                        <label htmlFor="time">เวลา :</label>
                         <input
+                          aria-label="เวลา"
                           value={time}
                           onChange={(e) => setTime(e.target.value)}
                           id="time"
                           type="time"
-                          className="border rounded-xl px-2 h-7.5"
+                          className="h-9 px-2.5 rounded-full bg-ink/7 text-[15px] font-medium outline-none focus:ring-2 focus:ring-ink/30"
                         />
                       </div>
-                      {errors.time && (
-                        <p className="text-sm text-red-600">{errors.time}</p>
-                      )}
                     </div>
+                    {errors.date && (
+                      <p className="text-sm text-red-600">{errors.date}</p>
+                    )}
+                    {errors.time && (
+                      <p className="text-sm text-red-600">{errors.time}</p>
+                    )}
                   </div>
                 </form>
               </div>
