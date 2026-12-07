@@ -65,6 +65,8 @@ export default function Home() {
     setSheetOpen(false);
   }
 
+  const formTotal = (Number(price) || 0) * count;
+
   return (
     <div>
       {/* container */}
@@ -202,7 +204,7 @@ export default function Home() {
                     type="submit"
                     form="expense-form"
                   >
-                    บันทึก
+                    เพิ่ม
                   </button>
                 </div>
                 <form
@@ -251,70 +253,100 @@ export default function Home() {
                   }}
                 >
                   <div className="flex flex-col gap-3">
-                    <div className="flex gap-1 items-center">
-                      <label htmlFor="name">ชื่อ : </label>
+                    <div className="bg-white rounded-3xl border border-ink/5 px-4.5 py-4 focus-within:border-ink/40">
+                      <label
+                        htmlFor="name"
+                        className="text-[13px] font-medium text-ink/65"
+                      >
+                        ชื่อรายการ
+                      </label>
                       <input
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         id="name"
-                        className="border rounded-xl px-2 h-7.5"
+                        className="w-full py-2 text-[22px] font-medium outline-none bg-transparent placeholder:text-ink/35"
                         type="text"
+                        placeholder="วันนี้ซื้ออะไร"
+                        autoFocus
                       />
                     </div>
                     {errors.name && (
                       <p className="text-sm text-red-600">{errors.name}</p>
                     )}
                   </div>
+
                   <div className="flex flex-col gap-3">
-                    <div className="flex gap-1 items-center">
-                      <label htmlFor="price">ราคา :</label>
-                      <input
-                        value={price}
-                        onChange={(e) => setPrice(e.target.value)}
-                        id="price"
-                        className="border rounded-xl px-2 h-7.5"
-                        type="number"
-                      />
+                    <div className="bg-white rounded-3xl border border-ink/5 px-4.5 py-4 focus-within:border-ink/40">
+                      <div className="flex justify-between items-baseline-last gap-3">
+                        <div className="flex-1 min-w-0">
+                          <label
+                            htmlFor="price"
+                            className="text-[13px] font-medium text-ink/65"
+                          >
+                            ราคาต่อชิ้น
+                          </label>
+
+                          <div className="flex items-baseline font-rounded text-[40px] font-bold">
+                            <span className={price === "" ? "text-ink/30" : ""}>฿</span>
+                            <input
+                              value={price}
+                              onChange={(e) => setPrice(e.target.value)}
+                              id="price"
+                              className="w-full min-w-0 outline-none bg-transparent py-2 placeholder:text-ink/30"
+                              type="number"
+                              placeholder="0"
+                              inputMode="decimal"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex items-center h-11 rounded-full bg-ink/7">
+                          <button
+                            type="button"
+                            aria-label="ลดจำนวน"
+                            onClick={() => setCount(count - 1)}
+                            disabled={count <= 1}
+                            className="disabled:opacity-30 w-11 h-11 flex items-center justify-center"
+                          >
+                            <Minus />
+                          </button>
+                          <input
+                            aria-label="จำนวน"
+                            id="count"
+                            className="w-7 text-center font-rounded font-semibold text-[18px] bg-transparent outline-none"
+                            type="number"
+                            inputMode="numeric"
+                            value={count === 0 ? "" : count}
+                            onChange={(e) =>
+                              setCount(Math.floor(Number(e.target.value)))
+                            }
+                            onBlur={() => {
+                              if (count < 1) {
+                                setCount(1);
+                              }
+                            }}
+                          />
+                          <button
+                            type="button"
+                            aria-label="เพิ่มจำนวน"
+                            className="w-11 h-11 flex items-center justify-center"
+                            onClick={() => setCount(count + 1)}
+                          >
+                            <Plus />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 pt-3 border-t border-line flex justify-between items-center">
+                        <span className="text-[15px] text-ink/65">รวม</span>
+                        <span className="font-rounded font-semibold">
+                          ฿{formTotal}
+                        </span>
+                      </div>
                     </div>
                     {errors.price && (
                       <p className="text-sm text-red-600">{errors.price}</p>
                     )}
-                  </div>
-                  <div className="flex flex-col gap-3">
-                    <div className="flex gap-1 items-center">
-                      <label htmlFor="count">จำนวน :</label>
-                      <button
-                        type="button"
-                        aria-label="ลดจำนวน"
-                        onClick={() => setCount(count - 1)}
-                        disabled={count <= 1}
-                        className="disabled:opacity-30"
-                      >
-                        <Minus />
-                      </button>
-                      <input
-                        id="count"
-                        className="border rounded-xl px-2 max-w-10 h-7.5 text-center"
-                        type="number"
-                        inputMode="numeric"
-                        value={count === 0 ? "" : count}
-                        onChange={(e) =>
-                          setCount(Math.floor(Number(e.target.value)))
-                        }
-                        onBlur={() => {
-                          if (count < 1) {
-                            setCount(1);
-                          }
-                        }}
-                      />
-                      <button
-                        type="button"
-                        aria-label="เพิ่มจำนวน"
-                        onClick={() => setCount(count + 1)}
-                      >
-                        <Plus />
-                      </button>
-                    </div>
                     {errors.count && (
                       <p className="text-sm text-red-600">{errors.count}</p>
                     )}
