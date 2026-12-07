@@ -170,7 +170,22 @@ export default function Home() {
                 className="absolute inset-0 bg-black/35"
                 onClick={() => setSheetOpen(false)}
               ></div>
-              <div className="absolute inset-x-0 bottom-0 top-15 bg-page rounded-t-[38px] overflow-y-auto">
+              <div className="px-4 absolute inset-x-0 bottom-0 top-15 bg-page rounded-t-[38px] overflow-y-auto">
+                {/* grabber */}
+                <div className="mx-auto mt-1.5 w-9 h-1.25 rounded-full bg-ink/25 flex"></div>
+                <div className="grid grid-cols-3 items-center mt-2 mb-3.5">
+                  <button
+                    type="button"
+                    className="justify-self-start h-11 px-4.5 rounded-full bg-ink/8 text-[17px] font-medium"
+                    onClick={() => setSheetOpen(false)}
+                  >
+                    ยกเลิก
+                  </button>
+                  <h2 className="font-semibold text-[17px] text-center">
+                    เพิ่มรายการ
+                  </h2>
+                  <div></div>
+                </div>
                 <form
                   className="flex flex-col gap-7 mb-3"
                   onSubmit={(e) => {
@@ -220,7 +235,6 @@ export default function Home() {
                     setType("");
                   }}
                 >
-                  <h2 className="font-bold text-[20px]">เพิ่มรายการ :</h2>
                   <div className="flex flex-col gap-3">
                     <div className="flex gap-1 items-center">
                       <label htmlFor="name">ชื่อ : </label>
