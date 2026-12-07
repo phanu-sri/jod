@@ -6,14 +6,44 @@ import { todayString, nowTime, thaiDateLabel } from "./date";
 
 const CATEGORIES: Record<
   string,
-  { label: string; color: string; soft: string }
+  { label: string; color: string; soft: string; border: string }
 > = {
-  food: { label: "อาหาร", color: "bg-food", soft: "bg-food/20" },
-  drink: { label: "เครื่องดื่ม", color: "bg-drink", soft: "bg-drink/20" },
-  travel: { label: "เดินทาง", color: "bg-travel", soft: "bg-travel/20" },
-  item: { label: "ของใช้", color: "bg-item", soft: "bg-item/20" },
-  snack: { label: "ขนม", color: "bg-snack", soft: "bg-snack/20" },
-  other: { label: "อื่นๆ", color: "bg-other", soft: "bg-other/20" },
+  food: {
+    label: "อาหาร",
+    color: "bg-food",
+    soft: "bg-food/20",
+    border: "border-food",
+  },
+  drink: {
+    label: "เครื่องดื่ม",
+    color: "bg-drink",
+    soft: "bg-drink/20",
+    border: "border-drink",
+  },
+  travel: {
+    label: "เดินทาง",
+    color: "bg-travel",
+    soft: "bg-travel/20",
+    border: "border-travel",
+  },
+  item: {
+    label: "ของใช้",
+    color: "bg-item",
+    soft: "bg-item/20",
+    border: "border-item",
+  },
+  snack: {
+    label: "ขนม",
+    color: "bg-snack",
+    soft: "bg-snack/20",
+    border: "border-snack",
+  },
+  other: {
+    label: "อื่นๆ",
+    color: "bg-other",
+    soft: "bg-other/20",
+    border: "border-other",
+  },
 };
 
 export default function Home() {
@@ -287,7 +317,9 @@ export default function Home() {
                           </label>
 
                           <div className="flex items-baseline font-rounded text-[40px] font-bold">
-                            <span className={price === "" ? "text-ink/30" : ""}>฿</span>
+                            <span className={price === "" ? "text-ink/30" : ""}>
+                              ฿
+                            </span>
                             <input
                               value={price}
                               onChange={(e) => setPrice(e.target.value)}
@@ -352,23 +384,29 @@ export default function Home() {
                     )}
                   </div>
                   <div className="flex flex-col gap-3">
-                    <div className="flex gap-1 items-center">
-                      <label htmlFor="type">หมวด :</label>
-                      <select
-                        id="type"
-                        value={type}
-                        onChange={(e) => setType(e.target.value)}
-                      >
-                        <option disabled value="">
-                          เลือกหมวด
-                        </option>
-                        <option value="food">อาหาร</option>
-                        <option value="drink">เครื่องดื่ม</option>
-                        <option value="travel">เดินทาง</option>
-                        <option value="item">ของใช้</option>
-                        <option value="snack">ขนม</option>
-                        <option value="other">อื่นๆ</option>
-                      </select>
+                    <p className="text-[15px] font-semibold text-ink/65 px-1">
+                      หมวด
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {Object.entries(CATEGORIES).map(([key, cat]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setType(key)}
+                          aria-pressed={type === key}
+                          className={`h-10 px-3.5 rounded-full border flex items-center gap-2 text-[15px] 
+                            ${
+                              type === key
+                                ? `${cat.soft} ${cat.border} font-semibold`
+                                : "bg-white border-ink/10 font-medium"
+                            }`}
+                        >
+                          <span
+                            className={`w-2.5 h-2.5 rounded-full ${cat.color}`}
+                          />
+                          {cat.label}
+                        </button>
+                      ))}
                     </div>
                     {errors.type && (
                       <p className="text-sm text-red-600">{errors.type}</p>
