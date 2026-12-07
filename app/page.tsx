@@ -35,8 +35,6 @@ export default function Home() {
 
     const t = todayString();
     setToday(t);
-    setDate(t);
-    setTime(nowTime());
     setTodayLabel(thaiDateLabel());
   }, []);
 
@@ -52,6 +50,21 @@ export default function Home() {
     byType[item.type] = (byType[item.type] || 0) + sum;
   }
 
+  function openSheet() {
+    setDate(todayString())
+    setTime(nowTime())
+    setSheetOpen(true)
+  }
+
+  function closeSheet() {
+    setName("");
+    setCount(1);
+    setPrice("");
+    setType("");
+    setErrors({});
+    setSheetOpen(false);
+  }
+
   return (
     <div>
       {/* container */}
@@ -65,7 +78,7 @@ export default function Home() {
               <p className="text-[15px] text-ink/65">{todayLabel}</p>
             </div>
             <button
-              onClick={() => setSheetOpen(true)}
+              onClick={openSheet}
               aria-label="เพิ่มรายการ"
               type="button"
               className="w-12 h-12 bg-mango rounded-full flex items-center justify-center"
@@ -168,7 +181,7 @@ export default function Home() {
             <div className="fixed inset-0 z-50">
               <div
                 className="absolute inset-0 bg-black/35"
-                onClick={() => setSheetOpen(false)}
+                onClick={closeSheet}
               ></div>
               <div className="px-4 absolute inset-x-0 bottom-0 top-15 bg-page rounded-t-[38px] overflow-y-auto">
                 {/* grabber */}
@@ -177,7 +190,7 @@ export default function Home() {
                   <button
                     type="button"
                     className="justify-self-start h-11 px-4.5 rounded-full bg-ink/8 text-[17px] font-medium"
-                    onClick={() => setSheetOpen(false)}
+                    onClick={closeSheet}
                   >
                     ยกเลิก
                   </button>
@@ -211,8 +224,6 @@ export default function Home() {
                       return;
                     }
 
-                    setErrors({});
-
                     const newItem: Expense = {
                       id: crypto.randomUUID(),
                       type,
@@ -229,10 +240,7 @@ export default function Home() {
 
                     setItems(newItems);
                     localStorage.setItem("expenses", JSON.stringify(newItems));
-                    setName("");
-                    setCount(1);
-                    setPrice("");
-                    setType("");
+                    closeSheet();
                   }}
                 >
                   <div className="flex flex-col gap-3">
