@@ -57,6 +57,7 @@ export default function Home() {
   const [today, setToday] = useState("");
   const [todayLabel, setTodayLabel] = useState("");
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -109,6 +110,23 @@ export default function Home() {
     setType("");
     setErrors({});
     setSheetOpen(false);
+    setEditingId(null);
+  }
+
+  function openEdit(item: Expense) {
+    const t = todayString();
+    setToday(t);
+    setTodayLabel(thaiDateLabel());
+
+    setEditingId(item.id);
+    setName(item.name);
+    setPrice(String(item.price));
+    setCount(item.count);
+    setType(item.type);
+    setDate(item.date);
+    setTime(item.time);
+
+    setSheetOpen(true);
   }
 
   const formTotal = (Number(price) || 0) * count;
@@ -174,9 +192,11 @@ export default function Home() {
             </div>
             <div className="mt-2.5 bg-white rounded-[26px] border border-ink/5 overflow-hidden divide-y divide-line">
               {todayItems.map((item) => (
-                <div
+                <button
+                  type="button"
+                  onClick={() => openEdit(item)}
                   key={item.id}
-                  className="flex items-center gap-3 px-3.5 py-3"
+                  className="w-full text-left flex items-center gap-3 px-3.5 py-3"
                 >
                   <div className="flex items-center flex-1 gap-3">
                     <div
@@ -206,20 +226,7 @@ export default function Home() {
                       {item.time}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    aria-label="ลบ"
-                    onClick={() => {
-                      if (confirm(`ลบ ${item.name} ใช่มั้ย?`)) {
-                        const del = items.filter((x) => x.id !== item.id);
-                        setItems(del);
-                        localStorage.setItem("expenses", JSON.stringify(del));
-                      }
-                    }}
-                  >
-                    <Trash1 />
-                  </button>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -243,14 +250,14 @@ export default function Home() {
                     ยกเลิก
                   </button>
                   <h2 className="font-semibold text-[17px] text-center">
-                    เพิ่มรายการ
+                    {editingId ? "แก้ไขรายการ" : "เพิ่มรายการ"}
                   </h2>
                   <button
                     className="justify-self-end h-11 px-4.5 rounded-full bg-mango text-[17px] font-medium"
                     type="submit"
                     form="expense-form"
                   >
-                    เพิ่ม
+                    {editingId ? "บันทึก" : "เพิ่ม"}
                   </button>
                 </div>
                 <form
@@ -281,7 +288,7 @@ export default function Home() {
                     }
 
                     const newItem: Expense = {
-                      id: crypto.randomUUID(),
+                      id: editingId ? editingId : crypto.randomUUID(),
                       type,
                       name,
                       price: Number(price),
@@ -290,7 +297,9 @@ export default function Home() {
                       time,
                     };
 
-                    const newItems = [...items, newItem];
+                    const newItems = editingId
+                      ? items.map((x) => (x.id === editingId ? newItem : x))
+                      : [...items, newItem];
 
                     setItems(newItems);
                     localStorage.setItem("expenses", JSON.stringify(newItems));
