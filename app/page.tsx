@@ -250,14 +250,14 @@ export default function Home() {
                     ยกเลิก
                   </button>
                   <h2 className="font-semibold text-[17px] text-center">
-                    เพิ่มรายการ
+                    {editingId ? "แก้ไขรายการ" : "เพิ่มรายการ"}
                   </h2>
                   <button
                     className="justify-self-end h-11 px-4.5 rounded-full bg-mango text-[17px] font-medium"
                     type="submit"
                     form="expense-form"
                   >
-                    เพิ่ม
+                    {editingId ? "บันทึก" : "เพิ่ม"}
                   </button>
                 </div>
                 <form
@@ -288,7 +288,7 @@ export default function Home() {
                     }
 
                     const newItem: Expense = {
-                      id: crypto.randomUUID(),
+                      id: editingId ? editingId : crypto.randomUUID(),
                       type,
                       name,
                       price: Number(price),
@@ -297,7 +297,9 @@ export default function Home() {
                       time,
                     };
 
-                    const newItems = [...items, newItem];
+                    const newItems = editingId
+                      ? items.map((x) => (x.id === editingId ? newItem : x))
+                      : [...items, newItem];
 
                     setItems(newItems);
                     localStorage.setItem("expenses", JSON.stringify(newItems));
