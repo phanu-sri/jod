@@ -254,6 +254,7 @@ export default function Home() {
                     if (type === "")
                       newErrors.type = "กรุณาใส่หมวดหมู่ของสิ่งที่ซื้อ";
                     if (date === "") newErrors.date = "กรุณาใส่วันที่";
+                    if (date > today) newErrors.date = "เลือกวันในอนาคตไม่ได้"
                     if (time === "") newErrors.time = "กรุณาใส่เวลา";
 
                     // ถ้ามี error ให้หยุด
