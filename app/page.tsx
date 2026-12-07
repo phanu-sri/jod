@@ -25,18 +25,19 @@ export default function Home() {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [today, setToday] = useState("");
-  const [todayLabel, setTodayLabel] = useState("")
+  const [todayLabel, setTodayLabel] = useState("");
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("expenses") || "[]");
     setItems(saved);
 
-    const t = todayString()
+    const t = todayString();
     setToday(t);
     setDate(t);
     setTime(nowTime());
-    setTodayLabel(thaiDateLabel())
+    setTodayLabel(thaiDateLabel());
   }, []);
 
   const todayItems = items.filter((item) => item.date === today);
@@ -61,11 +62,10 @@ export default function Home() {
           <header className="flex items-center justify-between">
             <div>
               <h1 className="text-[34px] font-bold">วันนี้</h1>
-              <p className="text-[15px] text-ink/65">
-                {todayLabel}
-              </p>
+              <p className="text-[15px] text-ink/65">{todayLabel}</p>
             </div>
             <button
+              onClick={() => setSheetOpen(true)}
               aria-label="เพิ่มรายการ"
               type="button"
               className="w-12 h-12 bg-mango rounded-full flex items-center justify-center"
@@ -164,181 +164,195 @@ export default function Home() {
           </div>
 
           {/* form */}
-          <form
-            className="flex flex-col gap-7 mb-3"
-            onSubmit={(e) => {
-              e.preventDefault();
+          {sheetOpen && (
+            <div className="fixed inset-0 z-50">
+              <div
+                className="absolute inset-0 bg-black/35"
+                onClick={() => setSheetOpen(false)}
+              ></div>
+              <div className="absolute inset-x-0 bottom-0 top-15 bg-page rounded-t-[38px] overflow-y-auto">
+                <form
+                  className="flex flex-col gap-7 mb-3"
+                  onSubmit={(e) => {
+                    e.preventDefault();
 
-              const newErrors: Record<string, string> = {};
+                    const newErrors: Record<string, string> = {};
 
-              // 1. ตรวจ
-              if (name.trim() === "") newErrors.name = "กรุณาใส่ชื่อรายการ";
-              if (Number(price) <= 0) newErrors.price = "ราคาต้องมากกว่า 0";
-              if (count < 1) newErrors.count = "กรุณาใส่จำนวนสิ่งที่ซื้อ";
-              if (type === "")
-                newErrors.type = "กรุณาใส่หมวดหมู่ของสิ่งที่ซื้อ";
-              if (date === "") newErrors.date = "กรุณาใส่วันที่";
-              if (time === "") newErrors.time = "กรุณาใส่เวลา";
+                    // 1. ตรวจ
+                    if (name.trim() === "")
+                      newErrors.name = "กรุณาใส่ชื่อรายการ";
+                    if (Number(price) <= 0)
+                      newErrors.price = "ราคาต้องมากกว่า 0";
+                    if (count < 1) newErrors.count = "กรุณาใส่จำนวนสิ่งที่ซื้อ";
+                    if (type === "")
+                      newErrors.type = "กรุณาใส่หมวดหมู่ของสิ่งที่ซื้อ";
+                    if (date === "") newErrors.date = "กรุณาใส่วันที่";
+                    if (time === "") newErrors.time = "กรุณาใส่เวลา";
 
-              // ถ้ามี error ให้หยุด
-              if (Object.keys(newErrors).length > 0) {
-                console.log(newErrors);
-                setErrors(newErrors);
-                return;
-              }
-
-              setErrors({});
-
-              const newItem: Expense = {
-                id: crypto.randomUUID(),
-                type,
-                name,
-                price: Number(price),
-                count,
-                date,
-                time,
-              };
-
-              const newItems = [...items, newItem];
-
-              console.log(newItem);
-
-              setItems(newItems);
-              localStorage.setItem("expenses", JSON.stringify(newItems));
-              setName("");
-              setCount(1);
-              setPrice("");
-              setType("");
-            }}
-          >
-            <h2 className="font-bold text-[20px]">เพิ่มรายการ :</h2>
-            <div className="flex flex-col gap-3">
-              <div className="flex gap-1 items-center">
-                <label htmlFor="name">ชื่อ : </label>
-                <input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  id="name"
-                  className="border rounded-xl px-2 h-7.5"
-                  type="text"
-                />
-              </div>
-              {errors.name && (
-                <p className="text-sm text-red-600">{errors.name}</p>
-              )}
-            </div>
-            <div className="flex flex-col gap-3">
-              <div className="flex gap-1 items-center">
-                <label htmlFor="price">ราคา :</label>
-                <input
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                  id="price"
-                  className="border rounded-xl px-2 h-7.5"
-                  type="number"
-                />
-              </div>
-              {errors.price && (
-                <p className="text-sm text-red-600">{errors.price}</p>
-              )}
-            </div>
-            <div className="flex flex-col gap-3">
-              <div className="flex gap-1 items-center">
-                <label htmlFor="count">จำนวน :</label>
-                <button
-                  type="button"
-                  aria-label="ลดจำนวน"
-                  onClick={() => setCount(count - 1)}
-                  disabled={count <= 1}
-                  className="disabled:opacity-30"
-                >
-                  <Minus />
-                </button>
-                <input
-                  id="count"
-                  className="border rounded-xl px-2 max-w-10 h-7.5 text-center"
-                  type="number"
-                  inputMode="numeric"
-                  value={count === 0 ? "" : count}
-                  onChange={(e) => setCount(Math.floor(Number(e.target.value)))}
-                  onBlur={() => {
-                    if (count < 1) {
-                      setCount(1);
+                    // ถ้ามี error ให้หยุด
+                    if (Object.keys(newErrors).length > 0) {
+                      console.log(newErrors);
+                      setErrors(newErrors);
+                      return;
                     }
+
+                    setErrors({});
+
+                    const newItem: Expense = {
+                      id: crypto.randomUUID(),
+                      type,
+                      name,
+                      price: Number(price),
+                      count,
+                      date,
+                      time,
+                    };
+
+                    const newItems = [...items, newItem];
+
+                    console.log(newItem);
+
+                    setItems(newItems);
+                    localStorage.setItem("expenses", JSON.stringify(newItems));
+                    setName("");
+                    setCount(1);
+                    setPrice("");
+                    setType("");
                   }}
-                />
-                <button
-                  type="button"
-                  aria-label="เพิ่มจำนวน"
-                  onClick={() => setCount(count + 1)}
                 >
-                  <Plus />
-                </button>
+                  <h2 className="font-bold text-[20px]">เพิ่มรายการ :</h2>
+                  <div className="flex flex-col gap-3">
+                    <div className="flex gap-1 items-center">
+                      <label htmlFor="name">ชื่อ : </label>
+                      <input
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        id="name"
+                        className="border rounded-xl px-2 h-7.5"
+                        type="text"
+                      />
+                    </div>
+                    {errors.name && (
+                      <p className="text-sm text-red-600">{errors.name}</p>
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <div className="flex gap-1 items-center">
+                      <label htmlFor="price">ราคา :</label>
+                      <input
+                        value={price}
+                        onChange={(e) => setPrice(e.target.value)}
+                        id="price"
+                        className="border rounded-xl px-2 h-7.5"
+                        type="number"
+                      />
+                    </div>
+                    {errors.price && (
+                      <p className="text-sm text-red-600">{errors.price}</p>
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <div className="flex gap-1 items-center">
+                      <label htmlFor="count">จำนวน :</label>
+                      <button
+                        type="button"
+                        aria-label="ลดจำนวน"
+                        onClick={() => setCount(count - 1)}
+                        disabled={count <= 1}
+                        className="disabled:opacity-30"
+                      >
+                        <Minus />
+                      </button>
+                      <input
+                        id="count"
+                        className="border rounded-xl px-2 max-w-10 h-7.5 text-center"
+                        type="number"
+                        inputMode="numeric"
+                        value={count === 0 ? "" : count}
+                        onChange={(e) =>
+                          setCount(Math.floor(Number(e.target.value)))
+                        }
+                        onBlur={() => {
+                          if (count < 1) {
+                            setCount(1);
+                          }
+                        }}
+                      />
+                      <button
+                        type="button"
+                        aria-label="เพิ่มจำนวน"
+                        onClick={() => setCount(count + 1)}
+                      >
+                        <Plus />
+                      </button>
+                    </div>
+                    {errors.count && (
+                      <p className="text-sm text-red-600">{errors.count}</p>
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <div className="flex gap-1 items-center">
+                      <label htmlFor="type">หมวด :</label>
+                      <select
+                        id="type"
+                        value={type}
+                        onChange={(e) => setType(e.target.value)}
+                      >
+                        <option disabled value="">
+                          เลือกหมวด
+                        </option>
+                        <option value="food">อาหาร</option>
+                        <option value="drink">เครื่องดื่ม</option>
+                        <option value="travel">เดินทาง</option>
+                        <option value="item">ของใช้</option>
+                        <option value="snack">ขนม</option>
+                        <option value="other">อื่นๆ</option>
+                      </select>
+                    </div>
+                    {errors.type && (
+                      <p className="text-sm text-red-600">{errors.type}</p>
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-4">
+                      <div className="flex gap-2 items-center">
+                        <label htmlFor="date">วันที่ :</label>
+                        <input
+                          value={date}
+                          onChange={(e) => setDate(e.target.value)}
+                          id="date"
+                          type="date"
+                          className="border rounded-xl px-2 h-7.5"
+                        />
+                      </div>
+                      {errors.date && (
+                        <p className="text-sm text-red-600">{errors.date}</p>
+                      )}
+                      <div className="flex gap-2 items-center">
+                        <label htmlFor="time">เวลา :</label>
+                        <input
+                          value={time}
+                          onChange={(e) => setTime(e.target.value)}
+                          id="time"
+                          type="time"
+                          className="border rounded-xl px-2 h-7.5"
+                        />
+                      </div>
+                      {errors.time && (
+                        <p className="text-sm text-red-600">{errors.time}</p>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    className="bg-green-500 text-white font-bold rounded-full py-2"
+                    type="submit"
+                  >
+                    บันทึก
+                  </button>
+                </form>
               </div>
-              {errors.count && (
-                <p className="text-sm text-red-600">{errors.count}</p>
-              )}
             </div>
-            <div className="flex flex-col gap-3">
-              <div className="flex gap-1 items-center">
-                <label htmlFor="type">หมวด :</label>
-                <select
-                  id="type"
-                  value={type}
-                  onChange={(e) => setType(e.target.value)}
-                >
-                  <option disabled value="">
-                    เลือกหมวด
-                  </option>
-                  <option value="food">อาหาร</option>
-                  <option value="drink">เครื่องดื่ม</option>
-                  <option value="travel">เดินทาง</option>
-                  <option value="item">ของใช้</option>
-                  <option value="snack">ขนม</option>
-                  <option value="other">อื่นๆ</option>
-                </select>
-              </div>
-              {errors.type && (
-                <p className="text-sm text-red-600">{errors.type}</p>
-              )}
-            </div>
-            <div className="flex flex-col gap-3">
-              <div className="flex flex-col gap-4">
-                <div className="flex gap-2 items-center">
-                  <label htmlFor="date">วันที่ :</label>
-                  <input
-                    value={date}
-                    onChange={(e) => setDate(e.target.value)}
-                    id="date"
-                    type="date"
-                    className="border rounded-xl px-2 h-7.5"
-                  />
-                </div>
-                {errors.date && (
-                  <p className="text-sm text-red-600">{errors.date}</p>
-                )}
-                <div className="flex gap-2 items-center">
-                  <label htmlFor="time">เวลา :</label>
-                  <input
-                    value={time}
-                    onChange={(e) => setTime(e.target.value)}
-                    id="time"
-                    type="time"
-                    className="border rounded-xl px-2 h-7.5"
-                  />
-                </div>
-                {errors.time && (
-                  <p className="text-sm text-red-600">{errors.time}</p>
-                )}
-              </div>
-            </div>
-            <button
-              className="bg-green-500 text-white font-bold rounded-full py-2"
-              type="submit"
-            >
-              บันทึก
-            </button>
-          </form>
+          )}
         </div>
       </div>
     </div>
