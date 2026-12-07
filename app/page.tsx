@@ -421,8 +421,9 @@ export default function Home() {
                         </span>
                       </span>
                       <input
-                        aria-label="วันที่"
+                        aria-label="วันที่และเวลา"
                         value={`${date}T${time}`}
+                        max={`${today}T23:59`}
                         onChange={(e) => {
                           const parts = e.target.value.split("T");
                           setDate(parts[0]);
