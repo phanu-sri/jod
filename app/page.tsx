@@ -469,6 +469,14 @@ export default function Home() {
                       <p className="text-sm text-red-600">{errors.time}</p>
                     )}
                   </div>
+                  {editingId && (
+                    <button
+                      type="button"
+                      className="h-13 w-full rounded-3xl bg-white border border-ink/5 text-[17px] font-medium text-red-600"
+                    >
+                      ลบรายการ
+                    </button>
+                  )}
                 </form>
               </div>
             </div>
