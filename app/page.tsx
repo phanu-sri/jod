@@ -64,15 +64,15 @@ export default function Home() {
     setItems(saved);
 
     const t = todayString();
-    setToday("2026-12-06");
+    setToday(t);
     setTodayLabel(thaiDateLabel());
   }, []);
 
   useEffect(() => {
     function onVisible() {
       if (document.visibilityState === "visible") {
-        todayString();
-        setToday(todayString);
+        const t = todayString();
+        setToday(t);
         setTodayLabel(thaiDateLabel());
       }
     }
