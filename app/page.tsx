@@ -472,6 +472,14 @@ export default function Home() {
                   {editingId && (
                     <button
                       type="button"
+                      onClick={() => {
+                        if (confirm(`ลบ ${name} ใช่มั้ย?`)) {
+                          const remaining = items.filter((x) => x.id !== editingId);
+                          setItems(remaining);
+                          localStorage.setItem("expenses", JSON.stringify(remaining));
+                          closeSheet()
+                        }
+                      }}
                       className="h-13 w-full rounded-3xl bg-white border border-ink/5 text-[17px] font-medium text-red-600"
                     >
                       ลบรายการ
