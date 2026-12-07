@@ -1,8 +1,8 @@
 "use client";
-import { Minus, Plus, Trash1 } from "@tailgrids/icons";
+import { ChevronRight, Minus, Plus, Trash1 } from "@tailgrids/icons";
 import { Expense } from "./types";
 import { useEffect, useState } from "react";
-import { todayString, nowTime, thaiDateLabel } from "./date";
+import { todayString, nowTime, thaiDateLabel, whenLabel } from "./date";
 
 const CATEGORIES: Record<
   string,
@@ -258,7 +258,6 @@ export default function Home() {
 
                     // ถ้ามี error ให้หยุด
                     if (Object.keys(newErrors).length > 0) {
-                      console.log(newErrors);
                       setErrors(newErrors);
                       return;
                     }
@@ -274,8 +273,6 @@ export default function Home() {
                     };
 
                     const newItems = [...items, newItem];
-
-                    console.log(newItem);
 
                     setItems(newItems);
                     localStorage.setItem("expenses", JSON.stringify(newItems));
@@ -413,29 +410,30 @@ export default function Home() {
                     )}
                   </div>
                   <div className="flex flex-col gap-3">
-                    <div className="bg-white rounded-3xl border border-ink/5 px-4.5 h-13 flex items-center justify-between gap-3">
-                      <span className="text-[15px] font-medium text-ink/65 shrink-0 whitespace-nowrap">
+                    <label className="relative bg-white rounded-3xl border border-ink/5 px-4.5 h-13 flex items-center justify-between focus-within:border-ink/40">
+                      <span className="text-[15px] font-medium text-ink/65">
                         เมื่อไหร่
                       </span>
-                      <div className="flex gap-2">
-                        <input
-                          aria-label="วันที่"
-                          value={date}
-                          onChange={(e) => setDate(e.target.value)}
-                          id="date"
-                          type="date"
-                          className="h-9 px-2.5 rounded-full bg-ink/7 text-[15px] font-medium outline-none focus:ring-2 focus:ring-ink/30"
-                        />
-                        <input
-                          aria-label="เวลา"
-                          value={time}
-                          onChange={(e) => setTime(e.target.value)}
-                          id="time"
-                          type="time"
-                          className="h-9 px-2.5 rounded-full bg-ink/7 text-[15px] font-medium outline-none focus:ring-2 focus:ring-ink/30"
-                        />
-                      </div>
-                    </div>
+                      <span className="flex items-center gap-2 text-[17px] font-medium">
+                        {whenLabel(date, time, today)}
+                        <span className="text-ink/40 text-xl">
+                          <ChevronRight />
+                        </span>
+                      </span>
+                      <input
+                        aria-label="วันที่"
+                        value={`${date}T${time}`}
+                        onChange={(e) => {
+                          const parts = e.target.value.split("T");
+                          setDate(parts[0]);
+                          setTime(parts[1] || "");
+                        }}
+                        onClick={(e) => e.currentTarget.showPicker?.()}
+                        id="date"
+                        type="datetime-local"
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                      />
+                    </label>
                     {errors.date && (
                       <p className="text-sm text-red-600">{errors.date}</p>
                     )}
