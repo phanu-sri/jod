@@ -51,9 +51,9 @@ export default function Home() {
   }
 
   function openSheet() {
-    setDate(todayString())
-    setTime(nowTime())
-    setSheetOpen(true)
+    setDate(todayString());
+    setTime(nowTime());
+    setSheetOpen(true);
   }
 
   function closeSheet() {
@@ -197,9 +197,16 @@ export default function Home() {
                   <h2 className="font-semibold text-[17px] text-center">
                     เพิ่มรายการ
                   </h2>
-                  <div></div>
+                  <button
+                    className="justify-self-end h-11 px-4.5 rounded-full bg-mango text-[17px] font-medium"
+                    type="submit"
+                    form="expense-form"
+                  >
+                    บันทึก
+                  </button>
                 </div>
                 <form
+                  id="expense-form"
                   className="flex flex-col gap-7 mb-3"
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -365,12 +372,6 @@ export default function Home() {
                       )}
                     </div>
                   </div>
-                  <button
-                    className="bg-green-500 text-white font-bold rounded-full py-2"
-                    type="submit"
-                  >
-                    บันทึก
-                  </button>
                 </form>
               </div>
             </div>
