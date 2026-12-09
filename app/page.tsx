@@ -3,6 +3,7 @@ import { ChevronRight, Minus, Plus, Trash1 } from "@tailgrids/icons";
 import { Expense } from "./types";
 import { useEffect, useState } from "react";
 import { todayString, nowTime, thaiDateLabel, whenLabel } from "./date";
+import { frequentItems } from "./frequent";
 
 const CATEGORIES: Record<
   string,
