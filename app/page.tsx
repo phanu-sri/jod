@@ -336,6 +336,21 @@ export default function Home() {
                       <p className="text-[15px] font-semibold text-ink/65 px-1">
                         ใช้บ่อย
                       </p>
+                      <div className="flex flex-wrap gap-2">
+                        {frequent.map((f) => (
+                          <button
+                            key={f.id}
+                            type="button"
+                            className="h-10 px-3.5 rounded-full border flex items-center gap-2 text-[15px] bg-white border-ink/10 font-medium"
+                          >
+                            <span
+                              className={`w-2.5 h-2.5 rounded-full ${CATEGORIES[f.type].color}`}
+                            />
+                            {f.name.trim()}
+                            <span className="text-ink/65 font-rounded">฿{f.price}</span>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
 
