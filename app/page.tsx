@@ -342,12 +342,20 @@ export default function Home() {
                             key={f.id}
                             type="button"
                             className="h-10 px-3.5 rounded-full border flex items-center gap-2 text-[15px] bg-white border-ink/10 font-medium"
+                            onClick={() => {
+                              setName(f.name.trim());
+                              setPrice(String(f.price));
+                              setType(f.type);
+                              setErrors({});
+                            }}
                           >
                             <span
                               className={`w-2.5 h-2.5 rounded-full ${CATEGORIES[f.type].color}`}
                             />
                             {f.name.trim()}
-                            <span className="text-ink/65 font-rounded">฿{f.price}</span>
+                            <span className="text-ink/65 font-rounded">
+                              ฿{f.price}
+                            </span>
                           </button>
                         ))}
                       </div>
