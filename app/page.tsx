@@ -84,6 +84,7 @@ export default function Home() {
   }, []);
 
   const todayItems = items.filter((item) => item.date === today);
+  const frequent = frequentItems(items, today);
 
   let total = 0;
 
@@ -330,6 +331,14 @@ export default function Home() {
                     )}
                   </div>
 
+                  {!editingId && frequent.length > 0 && (
+                    <div className="flex flex-col gap-3">
+                      <p className="text-[15px] font-semibold text-ink/65 px-1">
+                        ใช้บ่อย
+                      </p>
+                    </div>
+                  )}
+
                   <div className="flex flex-col gap-3">
                     <div className="bg-white rounded-3xl border border-ink/5 px-4.5 py-4 focus-within:border-ink/40">
                       <div className="flex justify-between items-baseline-last gap-3">
@@ -475,10 +484,15 @@ export default function Home() {
                       type="button"
                       onClick={() => {
                         if (confirm(`ลบ ${name} ใช่มั้ย?`)) {
-                          const remaining = items.filter((x) => x.id !== editingId);
+                          const remaining = items.filter(
+                            (x) => x.id !== editingId,
+                          );
                           setItems(remaining);
-                          localStorage.setItem("expenses", JSON.stringify(remaining));
-                          closeSheet()
+                          localStorage.setItem(
+                            "expenses",
+                            JSON.stringify(remaining),
+                          );
+                          closeSheet();
                         }
                       }}
                       className="h-13 w-full rounded-3xl bg-white border border-ink/5 text-[17px] font-medium text-red-600"
