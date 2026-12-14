@@ -1,5 +1,6 @@
 "use client";
 
+import { CalendarTime, Home } from "@tailgrids/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -12,15 +13,17 @@ export default function TabBar() {
     >
       <Link
         href="/"
-        className={`h-14.5 px-6.5 rounded-[27px] flex items-center text-[12px] ${pathname === "/" ? "bg-mango font-semibold text-ink" : "bg-transparent font-medium text-ink/70"}`}
+        className={`h-14.5 px-6.5 rounded-[27px] flex flex-col justify-center gap-0.5 items-center text-[12px] ${pathname === "/" ? "bg-mango font-semibold text-ink" : "bg-transparent font-medium text-ink/70"}`}
       >
-        วันนี้
+        <Home size={22} aria-hidden="true" />
+        <span>วันนี้</span>
       </Link>
       <Link
         href="/history"
-        className={`h-14.5 px-6.5 rounded-[27px] flex items-center text-[12px] ${pathname === "/history" ? "bg-mango font-semibold text-ink" : "bg-transparent font-medium text-ink/70"}`}
+        className={`h-14.5 px-6.5 rounded-[27px] flex flex-col justify-center gap-0.5 items-center text-[12px] ${pathname === "/history" ? "bg-mango font-semibold text-ink" : "bg-transparent font-medium text-ink/70"}`}
       >
-        ประวัติ
+        <CalendarTime size={22} aria-hidden="true" />
+        <span>ประวัติ</span>
       </Link>
     </nav>
   );
