@@ -11,7 +11,7 @@ const thai = IBM_Plex_Sans_Thai_Looped({
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="th" className={thai.variable}>
-      <body>
+      <body className="pb-28.5">
         {children}
         <TabBar />
       </body>
