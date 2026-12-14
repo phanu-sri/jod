@@ -1,7 +1,21 @@
 import { Expense } from "./types";
 
+export type DayGroup = { date: string; total: number; items: Expense[] };
+
 export function groupByDay(expenses: Expense[], month: string) {
   const inMonth = expenses.filter((e) => e.date.startsWith(month));
 
-  return inMonth;
+  const group = new Map<string, DayGroup>();
+
+  for (const e of inMonth) {
+    const g = group.get(e.date);
+    if (!g) {
+      group.set(e.date, { date: e.date, total: e.price * e.count, items: [e] });
+    } else {
+      g.total += e.price * e.count;
+      g.items.push(e);
+    }
+  }
+
+  return [...group.values()];
 }
