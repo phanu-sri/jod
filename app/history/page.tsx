@@ -4,13 +4,16 @@ import { useEffect, useState } from "react";
 import { Expense } from "../types";
 import { groupByDay } from "../history";
 import { CATEGORIES } from "../categories";
+import { dayLabel, todayString } from "../date";
 
 export default function HistoryPage() {
   const [items, setItems] = useState<Expense[]>([]);
+  const [today, setToday] = useState("");
 
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("expenses") || "[]");
     setItems(saved);
+    setToday(todayString());
   }, []);
 
   const groups = groupByDay(items, "2026-12");
@@ -22,7 +25,9 @@ export default function HistoryPage() {
       {groups.map((g) => (
         <section key={g.date} className="mt-7">
           <div className="flex items-baseline justify-between">
-            <h2 className="font-semibold text-[20px]">{g.date}</h2>
+            <h2 className="font-semibold text-[20px]">
+              {dayLabel(g.date, today)}
+            </h2>
             <p className="font-semibold font-rounded text-[17px]">฿{g.total}</p>
           </div>
 

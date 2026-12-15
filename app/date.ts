@@ -25,12 +25,12 @@ export function todayString() {
 }
 
 export function whenLabel(date: string, time: string, today: string) {
-  if (date === today) return  `วันนี้ ${time}`
+  if (date === today) return `วันนี้ ${time}`;
 
   const yesterday = new Date(`${today}T00:00`);
   yesterday.setDate(yesterday.getDate() - 1);
 
-  if (date === formatDate(yesterday)) return `เมื่อวาน ${time}`
+  if (date === formatDate(yesterday)) return `เมื่อวาน ${time}`;
 
   const d = new Date(`${date}T00:00`);
   const short = d.toLocaleDateString("th-TH", {
@@ -38,4 +38,20 @@ export function whenLabel(date: string, time: string, today: string) {
     month: "short",
   });
   return `${short} ${time}`;
+}
+
+export function dayLabel(date: string, today: string) {
+  const d = new Date(`${date}T00:00`);
+  const short = d.toLocaleDateString("th-TH", {
+    day: "numeric",
+    month: "short",
+  });
+
+  if (date === today) return `วันนี้ · ${short}`;
+
+  const yesterday = new Date(`${today}T00:00`);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (date === formatDate(yesterday)) return `เมื่อวาน · ${short}`;
+
+  return short;
 }
