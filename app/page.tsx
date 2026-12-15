@@ -42,7 +42,12 @@ export default function Home() {
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
 
-  const todayItems = items.filter((item) => item.date === today);
+  const todayItems = items
+    .filter((item) => item.date === today)
+    .sort((a, b) => {
+      if (a.time > b.time) return -1;
+      return 1;
+    });
   const frequent = frequentItems(items, today);
 
   let total = 0;

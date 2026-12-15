@@ -17,6 +17,13 @@ export function groupByDay(expenses: Expense[], month: string) {
     }
   }
 
+  for (const g of group.values()) {
+    g.items.sort((a, b) => {
+      if (a.time > b.time) return -1;
+      return 1;
+    });
+  }
+
   return [...group.values()].sort((a, b) => {
     if (a.date > b.date) return -1;
     return 1;
