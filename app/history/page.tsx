@@ -6,6 +6,7 @@ import { groupByDay } from "../history";
 import { CATEGORIES } from "../categories";
 import { dayLabel, todayString, shiftMonth, monthLabel } from "../date";
 import { ChevronLeft, ChevronRight } from "@tailgrids/icons";
+import TotalCard from "../TotalCard";
 
 export default function HistoryPage() {
   const [items, setItems] = useState<Expense[]>([]);
@@ -20,6 +21,7 @@ export default function HistoryPage() {
   }, []);
 
   const groups = groupByDay(items, month);
+  const monthItems = groups.flatMap((g) => g.items);
   const thisMonth = today.slice(0, 7);
 
   return (
@@ -48,6 +50,8 @@ export default function HistoryPage() {
           <ChevronRight size={22} aria-hidden="true" />
         </button>
       </div>
+
+      <TotalCard title="ใช้ไปเดือนนี้" items={monthItems} />
 
       {groups.map((g) => (
         <section key={g.date} className="mt-7">
