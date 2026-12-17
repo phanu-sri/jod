@@ -21,6 +21,17 @@ export default function HistoryPage() {
     setMonth(todayString().slice(0, 7));
   }, []);
 
+  useEffect(() => {
+    function onVisible() {
+      if (document.visibilityState === "visible") {
+        setToday(todayString());
+      }
+    }
+
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, []);
+
   const groups = groupByDay(items, month);
   const monthItems = groups.flatMap((g) => g.items);
   const thisMonth = today.slice(0, 7);
