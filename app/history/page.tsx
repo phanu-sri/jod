@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Expense } from "../types";
 import { groupByDay } from "../history";
 import { CATEGORIES } from "../categories";
-import { dayLabel, todayString, shiftMonth } from "../date";
+import { dayLabel, todayString, shiftMonth, monthLabel } from "../date";
 import { ChevronLeft, ChevronRight } from "@tailgrids/icons";
 
 export default function HistoryPage() {
@@ -35,7 +35,9 @@ export default function HistoryPage() {
         >
           <ChevronLeft size={22} aria-hidden="true" />
         </button>
-        <p className="text-[17px] font-semibold">{month}</p>
+        <p className="text-[17px] font-semibold">
+          {month ? monthLabel(month) : ""}
+        </p>
         <button
           type="button"
           aria-label="เดือนถัดไป"

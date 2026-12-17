@@ -62,3 +62,9 @@ export function shiftMonth(month: string, delta: number) {
   const mm = String(d.getMonth() + 1).padStart(2, "0");
   return `${d.getFullYear()}-${mm}`;
 }
+
+export function monthLabel(month: string) {
+  const [y, m] = month.split("-").map(Number);
+  const d = new Date(y, m - 1, 1);
+  return d.toLocaleDateString("th-TH", { month: "long", year: "numeric" });
+}
