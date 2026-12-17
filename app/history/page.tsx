@@ -4,23 +4,48 @@ import { useEffect, useState } from "react";
 import { Expense } from "../types";
 import { groupByDay } from "../history";
 import { CATEGORIES } from "../categories";
-import { dayLabel, todayString } from "../date";
+import { dayLabel, todayString, shiftMonth } from "../date";
+import { ChevronLeft, ChevronRight } from "@tailgrids/icons";
 
 export default function HistoryPage() {
   const [items, setItems] = useState<Expense[]>([]);
   const [today, setToday] = useState("");
+  const [month, setMonth] = useState("");
 
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("expenses") || "[]");
     setItems(saved);
     setToday(todayString());
+    setMonth(todayString().slice(0, 7));
   }, []);
 
-  const groups = groupByDay(items, "2026-12");
+  const groups = groupByDay(items, month);
+  const thisMonth = today.slice(0, 7);
 
   return (
     <main className="px-4 pt-6 pb-2.5">
       <h1 className="text-[34px] font-bold">ประวัติ</h1>
+
+      <div className="mt-2 flex items-center gap-1">
+        <button
+          type="button"
+          aria-label="เดือนก่อนหน้า"
+          onClick={() => setMonth(shiftMonth(month, -1))}
+          className="w-11 h-11 flex items-center justify-center rounded-full text-ink/65"
+        >
+          <ChevronLeft size={22} aria-hidden="true" />
+        </button>
+        <p className="text-[17px] font-semibold">{month}</p>
+        <button
+          type="button"
+          aria-label="เดือนถัดไป"
+          disabled={month === thisMonth}
+          onClick={() => setMonth(shiftMonth(month, +1))}
+          className="w-11 h-11 flex items-center justify-center rounded-full text-ink/65 disabled:opacity-25"
+        >
+          <ChevronRight size={22} aria-hidden="true" />
+        </button>
+      </div>
 
       {groups.map((g) => (
         <section key={g.date} className="mt-7">
