@@ -6,6 +6,7 @@ import { todayString, nowTime, thaiDateLabel, whenLabel } from "./date";
 import { frequentItems } from "./frequent";
 import { CATEGORIES } from "./categories";
 import TotalCard from "./TotalCard";
+import { money, moneyInput } from "./format";
 
 export default function Home() {
   const [items, setItems] = useState<Expense[]>([]);
@@ -149,7 +150,7 @@ export default function Home() {
                   </div>
                   <div className="text-right">
                     <p className="text-[17px] font-rounded font-semibold">
-                      ฿{item.price * item.count}
+                      ฿{money(item.price * item.count)}
                     </p>
                     <p className="text-[13px] font-rounded text-ink/60">
                       {item.time}
@@ -281,7 +282,7 @@ export default function Home() {
                             />
                             {f.name.trim()}
                             <span className="text-ink/65 font-rounded">
-                              ฿{f.price}
+                              ฿{money(f.price)}
                             </span>
                           </button>
                         ))}
@@ -305,11 +306,14 @@ export default function Home() {
                               ฿
                             </span>
                             <input
-                              value={price}
-                              onChange={(e) => setPrice(e.target.value)}
+                              value={moneyInput(price)}
+                              onChange={(e) => {
+                                const raw = e.target.value.replaceAll(",", "");
+                                if (/^\d*\.?\d{0,2}$/.test(raw)) setPrice(raw);
+                              }}
                               id="price"
                               className="w-full min-w-0 outline-none bg-transparent py-2 placeholder:text-ink/30"
-                              type="number"
+                              type="text"
                               placeholder="0"
                               inputMode="decimal"
                             />
@@ -356,7 +360,7 @@ export default function Home() {
                       <div className="mt-3 pt-3 border-t border-line flex justify-between items-center">
                         <span className="text-[15px] text-ink/65">รวม</span>
                         <span className="font-rounded font-semibold">
-                          ฿{formTotal}
+                          ฿{money(formTotal)}
                         </span>
                       </div>
                     </div>

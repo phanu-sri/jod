@@ -7,6 +7,7 @@ import { CATEGORIES } from "../categories";
 import { dayLabel, todayString, shiftMonth, monthLabel } from "../date";
 import { ChevronLeft, ChevronRight } from "@tailgrids/icons";
 import TotalCard from "../TotalCard";
+import { money } from "../format";
 
 export default function HistoryPage() {
   const [items, setItems] = useState<Expense[]>([]);
@@ -65,7 +66,7 @@ export default function HistoryPage() {
                   {dayLabel(g.date, today)}
                 </h2>
                 <p className="font-semibold font-rounded text-[17px]">
-                  ฿{g.total}
+                  ฿{money(g.total)}
                 </p>
               </div>
 
@@ -97,7 +98,7 @@ export default function HistoryPage() {
                     </div>
                     <div className="text-right">
                       <p className="text-[17px] font-rounded font-semibold">
-                        ฿{item.price * item.count}
+                        ฿{money(item.price * item.count)}
                       </p>
                       <p className="text-[13px] font-rounded text-ink/60">
                         {item.time}

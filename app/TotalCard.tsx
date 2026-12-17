@@ -1,5 +1,6 @@
 import { Expense } from "./types";
 import { CATEGORIES } from "./categories";
+import { money } from "./format";
 
 export default function TotalCard({
   title,
@@ -23,7 +24,7 @@ export default function TotalCard({
       <p className="text-[15px] font-medium text-ink/65">{title}</p>
       <p className="flex items-baseline gap-1.5">
         <span className="font-rounded text-[64px] font-bold leading-none">
-          {total}
+          ฿{money(total)}
         </span>
         <span className="text-[20px] font-medium text-ink/80">บาท</span>
       </p>
@@ -43,7 +44,7 @@ export default function TotalCard({
               className={`w-2 h-2 rounded-full ${CATEGORIES[cat].color}`}
             ></div>
             <span className="text-ink/65">{CATEGORIES[cat].label}</span>
-            <span className="font-rounded font-semibold">{sum}</span>
+            <span className="font-rounded font-semibold">{money(sum)}</span>
           </div>
         ))}
       </div>
