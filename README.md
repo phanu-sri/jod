@@ -1,29 +1,47 @@
-This is a Next.js project bootstrapped with create-next-app.
+# Jod
 
-Getting Started
-First, run the development server:
+Mobile Web App สำหรับจดบันทึกรายจ่ายประจำวัน ออกแบบมาให้กรอกไว ลดความยุ่งยากในการจดและสรุปยอดใช้จ่ายของแต่ละวันและแต่ละเดือน
 
+> **Live Demo:** [https://jod-sooty.vercel.app/](https://jod-sooty.vercel.app/)  
+> **หมายเหตุ:** ข้อมูลทั้งหมดจัดเก็บใน `localStorage` ของเบราว์เซอร์ (ไม่ได้เชื่อมต่อ Backend หรือฐานข้อมูลออนไลน์)
+
+## ฟีเจอร์หลัก
+- [x] **สรุปยอดรายวัน:** แสดงยอดรวมที่ใช้ไปในวันนั้น พร้อมแถบสัดส่วนแยกตามหมวดหมู่และรายการย่อย
+- [x] **เพิ่มรายการแบบเร็ว:** รองรับชื่อรายการ, ราคาต่อชิ้น, จำนวน (+/-), คำนวณยอดรวมอัตโนมัติ, เลือกหมวดหมู่, กำหนดวัน-เวลา และปุ่มลัดจากรายการที่ **ใช้บ่อย**
+- [x] **แก้ไขและลบรายการ:** แก้ไขรายละเอียดรายการเดิมหรือลบรายการออกจากระบบได้
+- [x] **ประวัติรายวันและรายเดือน:** สลับดูเดือน/ปีได้ แสดงยอดรวมรายเดือน สัดส่วนหมวดหมู่ และจัดกลุ่มรายการตามวัน
+
+## หมวดหมู่ค่าใช้จ่าย
+- อาหาร / เครื่องดื่ม / เดินทาง / ของใช้ / ขนม / อื่นๆ
+
+## เทคโนโลยีที่ใช้
+- **Framework:** Next.js
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Data Storage:** Browser `localStorage`
+
+## ขอบเขตงานและแนวทางการพัฒนา
+- เป็นมินิโปรเจกต์ฝั่ง Frontend ที่ออกแบบระบบ โครงสร้างหน้าจอ และ Flow การใช้งานเอง โดยใช้ AI เป็นผู้ช่วยสอนและตั้งคำถามด้าน Logic ก่อนลงมือทำ (เว้นบางส่วนให้คิดและเขียนโค้ดเอง)
+- ข้อมูลทั้งหมดจัดเก็บใน `localStorage` ของเบราว์เซอร์ จึงยังไม่รองรับการซิงก์ข้ามเครื่องหรือระบบหลายผู้ใช้งาน
+
+## วิธีรันโปรเจกต์บนเครื่อง (Local Development)
+
+```bash
+# 1. ติดตั้ง Dependencies
+npm install
+
+# 2. รัน Development Server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-Open http://localhost:3000 with your browser to see the result.
+```
 
-You can start editing the page by modifying app/page.tsx. The page auto-updates as you edit the file.
+## หน้าหลัก (Today)
+<img width="387" height="829" alt="image" src="https://github.com/user-attachments/assets/6a7370a1-5ff7-4dfc-82a2-06a524a774d9" />
 
-This project uses next/font to automatically optimize and load Geist, a new font family for Vercel.
+## เพิ่มรายการ (Add Item)
+<img width="384" height="820" alt="image" src="https://github.com/user-attachments/assets/5a538832-6a02-477b-be84-98d3356fe7f9" />
 
-Learn More
-To learn more about Next.js, take a look at the following resources:
+## แก้ไขรายการ (Edit Item)
+<img width="381" height="829" alt="image" src="https://github.com/user-attachments/assets/9e6457cb-86a6-4dc5-b2c4-c358c062f149" />
 
-Next.js Documentation - learn about Next.js features and API.
-Learn Next.js - an interactive Next.js tutorial.
-You can check out the Next.js GitHub repository - your feedback and contributions are welcome!
-
-Deploy on Vercel
-The easiest way to deploy your Next.js app is to use the Vercel Platform from the creators of Next.js.
-
-Check out our Next.js deployment documentation for more details.
+## ประวัติการใช้จ่าย (History)
+<img width="388" height="827" alt="image" src="https://github.com/user-attachments/assets/985d145b-52c6-4967-a375-af8aaca7e527" />
