@@ -1,4 +1,4 @@
-## Jod
+# Jod
 
 A mobile-first daily expense tracker web app built to replace slow manual note-taking with fast logging, automatic daily/monthly totals, and category breakdowns.
 
@@ -12,9 +12,18 @@ A mobile-first daily expense tracker web app built to replace slow manual note-t
 - **Icons:** `@tailgrids/icons`
 - **Data Storage:** Browser `localStorage`
 
-## ขอบเขตงานและแนวทางการพัฒนา
-- เป็นมินิโปรเจกต์ฝั่ง Frontend ที่ออกแบบระบบ โครงสร้างหน้าจอ และ Flow การใช้งานเอง โดยใช้ AI เป็นผู้ช่วยสอนและตั้งคำถามด้าน Logic ก่อนลงมือทำ (เว้นบางส่วนให้คิดและเขียนโค้ดเอง)
-- ข้อมูลทั้งหมดจัดเก็บใน `localStorage` ของเบราว์เซอร์ จึงยังไม่รองรับการซิงก์ข้ามเครื่องหรือระบบหลายผู้ใช้งาน
+## Features
+- **Daily Summary:** Shows today's total spending, category breakdown bar, and item list.
+- **Quick Add:** Supports item name, unit price, quantity (`+/-`), auto-calculated total, category, date/time, and shortcuts from **type** items.
+- **Edit & Delete:** Update or remove existing expense entries.
+- **Daily & Monthly History:** Switch between months/years, view monthly totals, category breakdown, and daily grouped entries.
+
+## Categories
+- Food / Drinks / Transport / Household / Snacks / Other
+
+## Scope & Development Approach
+- A frontend mini-project where I designed the UI structure, user flows, and state logic, using AI as a tutor to guide and review my decisions.
+- All data is stored in browser `localStorage`, so cross-device sync and multi-user accounts are not supported yet.
 
 ## วิธีรันโปรเจกต์บนเครื่อง (Local Development)
 
