@@ -32,6 +32,14 @@ export function getExpensesServerSnapshot(): Expense[] {
 }
 
 export function saveExpenses(expenses: Expense[]) {
+  const old = localStorage.getItem("expenses");
+  if (old !== null) {
+    try {
+      JSON.parse(old);
+    } catch {
+      localStorage.setItem("expenses_backup", old);
+    }
+  }
   const raw = JSON.stringify(expenses);
   localStorage.setItem(STORAGE_KEY, raw);
   cachedRaw = raw;
