@@ -1,6 +1,6 @@
 import "./globals.css";
 import { IBM_Plex_Sans_Thai_Looped } from "next/font/google";
-import TabBar from "./TabBar";
+import TabBar from "@/components/layout/TabBar";
 
 const thai = IBM_Plex_Sans_Thai_Looped({
   weight: ["400", "500", "600", "700"],

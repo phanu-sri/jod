@@ -24,13 +24,15 @@ export function todayString() {
   return formatDate(new Date());
 }
 
-export function whenLabel(date: string, time: string, today: string) {
-  if (date === today) return `วันนี้ ${time}`;
-
+function yesterdayString(today: string) {
   const yesterday = new Date(`${today}T00:00`);
   yesterday.setDate(yesterday.getDate() - 1);
+  return formatDate(yesterday);
+}
 
-  if (date === formatDate(yesterday)) return `เมื่อวาน ${time}`;
+export function whenLabel(date: string, time: string, today: string) {
+  if (date === today) return `วันนี้ ${time}`;
+  if (date === yesterdayString(today)) return `เมื่อวาน ${time}`;
 
   const d = new Date(`${date}T00:00`);
   const short = d.toLocaleDateString("th-TH", {
@@ -48,10 +50,7 @@ export function dayLabel(date: string, today: string) {
   });
 
   if (date === today) return `วันนี้ · ${short}`;
-
-  const yesterday = new Date(`${today}T00:00`);
-  yesterday.setDate(yesterday.getDate() - 1);
-  if (date === formatDate(yesterday)) return `เมื่อวาน · ${short}`;
+  if (date === yesterdayString(today)) return `เมื่อวาน · ${short}`;
 
   return short;
 }

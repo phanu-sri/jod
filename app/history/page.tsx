@@ -1,40 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Expense } from "../types";
-import { groupByDay } from "../history";
-import { CATEGORIES } from "../categories";
-import { dayLabel, todayString, shiftMonth, monthLabel } from "../date";
+import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "@tailgrids/icons";
-import TotalCard from "../TotalCard";
-import { money } from "../format";
+import ExpenseItem from "@/components/expense/ExpenseItem";
+import TotalCard from "@/components/expense/TotalCard";
+import { useExpenses } from "@/hooks/useExpenses";
+import { useToday } from "@/hooks/useToday";
+import { dayLabel, monthLabel, shiftMonth } from "@/lib/date";
+import { groupExpensesByDay } from "@/lib/expense";
+import { money } from "@/lib/format";
 
 export default function HistoryPage() {
-  const [items, setItems] = useState<Expense[]>([]);
-  const [today, setToday] = useState("");
-  const [month, setMonth] = useState("");
+  const { items } = useExpenses();
+  const { today } = useToday();
+  const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
 
-  useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("expenses") || "[]");
-    setItems(saved);
-    setToday(todayString());
-    setMonth(todayString().slice(0, 7));
-  }, []);
-
-  useEffect(() => {
-    function onVisible() {
-      if (document.visibilityState === "visible") {
-        setToday(todayString());
-      }
-    }
-
-    document.addEventListener("visibilitychange", onVisible);
-    return () => document.removeEventListener("visibilitychange", onVisible);
-  }, []);
-
-  const groups = groupByDay(items, month);
-  const monthItems = groups.flatMap((g) => g.items);
   const thisMonth = today.slice(0, 7);
+  const month = selectedMonth ?? thisMonth;
+
+  const groups = groupExpensesByDay(items, month);
+  const monthItems = groups.flatMap((g) => g.items);
 
   return (
     <main className="px-4 pt-6 pb-2.5">
@@ -44,7 +29,7 @@ export default function HistoryPage() {
         <button
           type="button"
           aria-label="เดือนก่อนหน้า"
-          onClick={() => setMonth(shiftMonth(month, -1))}
+          onClick={() => setSelectedMonth(shiftMonth(month, -1))}
           className="w-11 h-11 flex items-center justify-center rounded-full text-ink/65"
         >
           <ChevronLeft size={22} aria-hidden="true" />
@@ -56,7 +41,7 @@ export default function HistoryPage() {
           type="button"
           aria-label="เดือนถัดไป"
           disabled={month === thisMonth}
-          onClick={() => setMonth(shiftMonth(month, +1))}
+          onClick={() => setSelectedMonth(shiftMonth(month, +1))}
           className="w-11 h-11 flex items-center justify-center rounded-full text-ink/65 disabled:opacity-25"
         >
           <ChevronRight size={22} aria-hidden="true" />
@@ -83,39 +68,7 @@ export default function HistoryPage() {
 
               <div className="mt-2.5 bg-white rounded-[26px] border border-ink/5 overflow-hidden divide-y divide-line">
                 {g.items.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center gap-3 px-3.5 py-3"
-                  >
-                    <div className="flex items-center flex-1 gap-3">
-                      <div
-                        className={`w-10 h-10 rounded-full flex items-center justify-center ${CATEGORIES[item.type].soft}`}
-                      >
-                        <div
-                          className={`w-3 h-3 rounded-full ${CATEGORIES[item.type].color}`}
-                        ></div>
-                      </div>
-                      <div>
-                        <p className="text-[17px] font-medium">
-                          {item.name}{" "}
-                          <span className="text-[15px] font-rounded text-ink/60">
-                            x{item.count}
-                          </span>
-                        </p>
-                        <p className="text-[14px] text-ink/65">
-                          {CATEGORIES[item.type].label}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-[17px] font-rounded font-semibold">
-                        ฿{money(item.price * item.count)}
-                      </p>
-                      <p className="text-[13px] font-rounded text-ink/60">
-                        {item.time}
-                      </p>
-                    </div>
-                  </div>
+                  <ExpenseItem key={item.id} item={item} />
                 ))}
               </div>
             </section>

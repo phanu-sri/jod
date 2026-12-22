@@ -1,6 +1,14 @@
+export type CategoryKey =
+  | "food"
+  | "drink"
+  | "travel"
+  | "item"
+  | "snack"
+  | "other";
+
 export type Expense = {
   id: string;
-  type: string;
+  type: CategoryKey;
   name: string;
   price: number;
   count: number;

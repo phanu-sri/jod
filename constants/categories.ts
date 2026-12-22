@@ -1,7 +1,13 @@
-export const CATEGORIES: Record<
-  string,
-  { label: string; color: string; soft: string; border: string }
-> = {
+import { CategoryKey } from "@/types/expense";
+
+type CategoryInfo = {
+  label: string;
+  color: string;
+  soft: string;
+  border: string;
+};
+
+export const CATEGORIES: Record<CategoryKey, CategoryInfo> = {
   food: {
     label: "อาหาร",
     color: "bg-food",
