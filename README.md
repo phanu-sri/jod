@@ -1,23 +1,15 @@
-# Jod
+## Jod
 
-Mobile Web App สำหรับจดบันทึกรายจ่ายประจำวัน ออกแบบมาให้กรอกไว ลดความยุ่งยากในการจดและสรุปยอดใช้จ่ายของแต่ละวันและแต่ละเดือน
+A mobile-first daily expense tracker web app built to replace slow manual note-taking with fast logging, automatic daily/monthly totals, and category breakdowns.
 
-> **Live Demo:** [https://jod-sooty.vercel.app/](https://jod-sooty.vercel.app/)  
-> **หมายเหตุ:** ข้อมูลทั้งหมดจัดเก็บใน `localStorage` ของเบราว์เซอร์ (ไม่ได้เชื่อมต่อ Backend หรือฐานข้อมูลออนไลน์)
+> **Live Demo:** https://jod-sooty.vercel.app/  
+> **Note:** All data is stored locally in the browser's `localStorage` (no backend or online database connected).
 
-## ฟีเจอร์หลัก
-- [x] **สรุปยอดรายวัน:** แสดงยอดรวมที่ใช้ไปในวันนั้น พร้อมแถบสัดส่วนแยกตามหมวดหมู่และรายการย่อย
-- [x] **เพิ่มรายการแบบเร็ว:** รองรับชื่อรายการ, ราคาต่อชิ้น, จำนวน (+/-), คำนวณยอดรวมอัตโนมัติ, เลือกหมวดหมู่, กำหนดวัน-เวลา และปุ่มลัดจากรายการที่ **ใช้บ่อย**
-- [x] **แก้ไขและลบรายการ:** แก้ไขรายละเอียดรายการเดิมหรือลบรายการออกจากระบบได้
-- [x] **ประวัติรายวันและรายเดือน:** สลับดูเดือน/ปีได้ แสดงยอดรวมรายเดือน สัดส่วนหมวดหมู่ และจัดกลุ่มรายการตามวัน
-
-## หมวดหมู่ค่าใช้จ่าย
-- อาหาร / เครื่องดื่ม / เดินทาง / ของใช้ / ขนม / อื่นๆ
-
-## เทคโนโลยีที่ใช้
-- **Framework:** Next.js
+## Tech Stack
+- **Framework:** Next.js (App Router)
 - **Language:** TypeScript
-- **Styling:** Tailwind CSS
+- **Styling:** Tailwind CSS v4
+- **Icons:** `@tailgrids/icons`
 - **Data Storage:** Browser `localStorage`
 
 ## ขอบเขตงานและแนวทางการพัฒนา
